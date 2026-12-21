@@ -8,16 +8,16 @@ Apply with the finished site URL, explain that the audience is church administra
 
 1. **Kitcast Partner Program** — <https://kitcast.tv/digital-signage-reseller>
    - **Active enrollment:** referral link installed December 21, 2026.
-   - Dashboard terms verified December 21, 2026: 15% recurring commission, 60-day cookie, $300 payout threshold, no quota. Payout method is not yet configured.
+   - Dashboard terms verified December 21, 2026: 15% recurring commission, 60-day cookie, $300 payout threshold, no quota. Current dashboard: 0 clicks, 0 referrals, 0 customers, $0 unpaid, and $0 paid. Payout method is not yet configured.
 2. **Display NOW Friend Referral Program** — <https://displaynow.io/referrals>
    - **Active enrollment:** friend-referral link installed December 21, 2026.
-   - Portal terms verified December 21, 2026: one-time $20 for a qualifying annual-plan customer retained 30 days, or $5 for a monthly-plan customer retained 60 days; 30-day attribution. This is not the support-bearing recurring partner program.
+   - Portal terms verified December 21, 2026: one-time $20 for a qualifying annual-plan customer retained 30 days, or $5 for a monthly-plan customer retained 60 days; 30-day attribution. Current dashboard: $0 estimated next payment, $0 commission awaiting approval, and $0 previous payments. This is not the support-bearing recurring partner program.
 3. **EasySignage Affiliate Program** — <https://easysignage.com/digital-signage-affiliate-program/>
    - **Active enrollment:** Rewardful link installed December 21, 2026.
    - Dashboard/public terms verified December 21, 2026: 30% of customer payments during the first 12 months, 60-day cookie, PayPal payout after a 60-day hold. Launch baseline: 0 visitors, 0 leads, 0 conversions.
 4. **Yodeck Affiliate Program** — <https://www.yodeck.com/affiliate/>
    - **Active enrollment:** referral link installed December 21, 2026.
-   - Agreement verified December 21, 2026: 20% of net collected subscription revenue for up to one year per referred customer and a $300 payout threshold. The controlling agreement applies; self-referrals are prohibited.
+   - Agreement verified December 21, 2026: 20% of net collected subscription revenue for up to one year per referred customer and a $300 payout threshold. The controlling agreement applies; self-referrals are prohibited. Reporting remains unavailable because required address, additional-information, and payout onboarding must be completed by the account owner.
 
 Program approval is not guaranteed. Re-read each agreement for paid-search, trademark, email, coupon, and disclosure restrictions.
 
