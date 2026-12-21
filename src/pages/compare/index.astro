@@ -110,11 +110,16 @@ const schema = {
     </div>
     <div id="comparisonResults" class="mt-5 grid gap-5 lg:grid-cols-2" aria-live="polite"></div>
 
-    <div class="mt-10 grid gap-5 md:grid-cols-2">
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
       <a href={withBase('/tools/cost-calculator/')} class="rounded-3xl bg-pine p-7 text-white no-underline">
         <span class="text-xs font-bold uppercase tracking-widest text-mint">Next decision</span>
         <strong class="mt-3 block font-serif text-3xl">Model hardware and multi-year cost</strong>
         <span class="mt-4 block text-sm text-white/75">Add player assumptions and compare one-, three-, or five-year totals.</span>
+      </a>
+      <a href={withBase('/tools/church-digital-signage-rfp-builder/')} class="rounded-3xl border border-pine/20 bg-white p-7 no-underline">
+        <span class="eyebrow">Ready to contact vendors?</span>
+        <strong class="mt-3 block font-serif text-3xl text-ink">Build one requirements brief</strong>
+        <span class="mt-4 block text-sm text-slate-600">Ask every vendor about the same screens, hardware, permissions, recovery, and pricing.</span>
       </a>
       <a href={withBase('/tools/device-compatibility-picker/')} class="rounded-3xl border border-pine/20 bg-white p-7 no-underline">
         <span class="eyebrow">Need more device detail?</span>
