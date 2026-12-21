@@ -1,6 +1,6 @@
 # Church Screen Kit launch checklist
 
-The site is technically complete, but the affiliate URLs and production domain are intentionally placeholders. Do not publish as-is.
+The site is live at <https://bizzycore.github.io/church-screen-kit/>. Affiliate URLs remain intentionally disabled until program approval.
 
 ## 1. Apply to these affiliate programs
 
@@ -41,14 +41,14 @@ On launch day, verify every price and claim against these official pages:
 
 Update the visible “reviewed” date in the guides and calculator. Confirm nonprofit discounts directly with the vendor. Keep screenshots or notes showing the date checked.
 
-## 4. Choose a domain and update SEO settings
+## 4. Production URL and SEO settings
 
-`churchscreenkit.example` is a non-publishable placeholder.
+The initial no-cost production URL is `https://bizzycore.github.io/church-screen-kit/`.
 
-1. Set the real URL in `astro.config.mjs`, or provide it at build time as `SITE_URL=https://your-domain.example npm run build`.
-2. Replace the sitemap URL in `public/robots.txt`.
-3. Replace `public/og-default.svg` with a PNG or JPG social image if the final host or social channel does not preview SVG files.
-4. Rebuild and confirm canonical and Open Graph URLs in `dist/index.html`.
+1. `astro.config.mjs` uses the GitHub Pages site and repository base path by default.
+2. `src/pages/robots.txt.ts` generates the production sitemap URL.
+3. Replace `public/og-default.svg` with a PNG or JPG social image if a target channel does not preview SVG files.
+4. If a custom domain is added later, set `SITE_URL` and `BASE_PATH`, rebuild, and verify every canonical link.
 
 ## 5. Deploy for free
 
@@ -68,9 +68,9 @@ Update the visible “reviewed” date in the guides and calculator. Confirm non
 3. Publish directory: `dist`.
 4. Add `SITE_URL` as the final HTTPS site URL, then redeploy.
 
-### GitHub Pages
+### Current GitHub Pages deployment
 
-Use Astro's official GitHub Pages action. If publishing under `username.github.io/repository`, set Astro's `base` option and test all internal links. A custom domain avoids the subpath complication.
+The public repository is <https://github.com/bizzycore/church-screen-kit>. Pushes to `main` run the checked-in Pages workflow, including the full `npm run audit` gate, and deploy `dist`.
 
 Free hosting does not include a custom domain purchase. A platform subdomain can be used initially.
 
@@ -90,11 +90,11 @@ Also submit the calculator to relevant resource roundups only when there is a re
 
 - [ ] All affiliate applications and URLs are approved.
 - [ ] Every price and claim was rechecked on launch day.
-- [ ] Production domain replaces `.example` everywhere.
+- [x] Production URL and repository base path are configured.
 - [ ] Homepage links to all three guides and the calculator.
 - [ ] Disclosure appears at the top of every guide and tool page.
 - [ ] Redirect pages work and carry the correct tracking parameters.
-- [ ] Mobile navigation, form inputs, calculator output, and 404 page work.
-- [ ] `dist/sitemap-index.xml` and `dist/robots.txt` use the production URL.
-- [ ] FTC disclosure and privacy/contact pages meet the launch jurisdiction's requirements.
+- [x] Mobile navigation, form inputs, calculator output, and 404 page work.
+- [x] `dist/sitemap-index.xml` and `dist/robots.txt` use the production URL.
+- [x] FTC disclosure, editorial policy, privacy, contact, and about pages are published.
 - [ ] Analytics, if added, is privacy-conscious and documented.
