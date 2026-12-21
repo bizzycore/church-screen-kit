@@ -5,8 +5,8 @@
     "affiliateUrl": "https://example.com/affiliate/yodeck",
     "merchantUrl": "https://www.yodeck.com/",
     "status": "placeholder",
-    "commissionNotes": "Recurring affiliation fee on tracked subscriptions; Yodeck does not publish the percentage on its public partner pages. Eligibility and exact terms must be confirmed during application.",
-    "applicationUrl": "https://www.yodeck.com/partners/",
+    "commissionNotes": "Dedicated affiliate-only program publishes 20% of net collected subscription revenue for up to one year per referred customer; program summary also describes hardware purchase commission. $300 payout threshold via PayPal or bank transfer; full affiliate agreement controls. Tracked URL pending authenticated dashboard confirmation.",
+    "applicationUrl": "https://www.yodeck.com/affiliate/",
     "pricing": {
       "entryMonthlyPerScreenUsd": 8,
       "singleScreenFree": true,
@@ -34,11 +34,11 @@
   "display-now": {
     "slug": "display-now",
     "merchant": "Display NOW",
-    "affiliateUrl": "https://example.com/affiliate/display-now",
+    "affiliateUrl": "https://referral.displaynow.io/?rfsn=9467057.c8485a6",
     "merchantUrl": "https://displaynow.io/",
-    "status": "placeholder",
-    "commissionNotes": "Referral program advertises 30% recurring commission while the customer remains subscribed and a 60-day tracking window. Hardware is not commissionable; Edge hardware cost affects first-year commissions.",
-    "applicationUrl": "https://displaynow.io/blog/digital-signage-affiliate-program-recurring-commission",
+    "status": "active",
+    "commissionNotes": "Active friend-referral enrollment (not the recurring service/support partner program). Portal confirms one-time $20 for a qualifying annual-plan customer retained for 30 days, or $5 for a monthly-plan customer retained for 60 days; 30-day attribution window.",
+    "applicationUrl": "https://displaynow.io/referrals",
     "pricing": {
       "entryMonthlyPerScreenUsd": 4.99,
       "singleScreenFree": false,
