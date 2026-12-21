@@ -1,6 +1,6 @@
 # Church Screen Kit
 
-A static Astro + Tailwind CSS affiliate website for church digital-signage buyers. It includes five original guides, a unified comparison hub, a cost calculator, a device compatibility picker, centralized affiliate-link configuration, static redirect pages, automatic disclosures, sitemap generation, robots rules, and Open Graph metadata.
+A static Astro + Tailwind CSS affiliate website for church digital-signage buyers. It includes five original guides, a unified comparison hub, a cost calculator, a device compatibility picker, a vendor-neutral RFP builder, centralized affiliate-link configuration, static redirect pages, automatic disclosures, sitemap generation, robots rules, and Open Graph metadata.
 
 Production: <https://bizzycore.github.io/church-screen-kit/>
 

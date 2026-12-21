@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import { withBase } from '../../lib/paths';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Church digital signage RFP builder',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any modern web browser',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  description: 'Build a vendor-ready requirements brief for church lobby, hallway, classroom, and multi-campus digital signage.',
+};
+
+const priorities = [
+  ['volunteer', 'Simple enough for rotating volunteers'],
+  ['offline', 'Playback continues during an internet outage'],
+  ['restart', 'Automatic recovery after power or network loss'],
+  ['scheduling', 'Recurring and one-time schedules'],
+  ['roles', 'Separate administrator and content-editor roles'],
+  ['emergency', 'Fast emergency or last-minute message override'],
+  ['monitoring', 'Remote online/offline status and alerts'],
+  ['multicampus', 'Groups and permissions for multiple campuses'],
+  ['integrations', 'Calendar, web, livestream, or dashboard integrations'],
+  ['accessibility', 'Accessible templates and readable display guidance'],
+];
+---
+
+<BaseLayout title="Church digital signage RFP and requirements builder | Church Screen Kit" description="Create a copyable digital signage requirements brief for church lobby, hallway, classroom, kids-area, and multi-campus screens." schema={schema}>
+  <section class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <p class="eyebrow">Free procurement planning tool</p>
+    <h1 class="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">Build a church digital signage requirements brief before talking to vendors.</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Choose the constraints that matter. The builder creates a vendor-ready checklist for demos, quotes, trials, or an informal RFP. Nothing is uploaded or saved.</p>
+    <div class="mt-8 max-w-4xl"><Disclosure /></div>
+
+    <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
+      <form id="rfpForm" class="rounded-3xl border border-pine/20 bg-white p-6 shadow-sm sm:p-8">
+        <h2 class="font-serif text-2xl font-bold">Church environment</h2>
+        <label class="mt-6 block text-sm font-bold" for="screens">Planned screen count</label>
+        <input id="screens" name="screens" type="number" min="1" max="500" value="3" class="mt-2 w-full rounded-xl border border-pine/30 bg-cream px-4 py-3 text-lg" />
+
+        <label class="mt-5 block text-sm font-bold" for="locations">Locations or campuses</label>
+        <input id="locations" name="locations" type="number" min="1" max="100" value="1" class="mt-2 w-full rounded-xl border border-pine/30 bg-cream px-4 py-3 text-lg" />
+
+        <label class="mt-5 block text-sm font-bold" for="hardware">Hardware starting point</label>
+        <select id="hardware" name="hardware" class="mt-2 w-full appearance-none rounded-xl border border-pine/30 bg-cream px-4 py-3 text-lg">
+          <option value="unknown">Not chosen yet</option>
+          <option value="reuse">Reuse existing TVs or players where supported</option>
+          <option value="consumer">Consumer streaming players</option>
+          <option value="dedicated">Dedicated commercial signage players</option>
+          <option value="soc">Commercial displays with built-in players</option>
+          <option value="mixed">Mixed hardware across locations</option>
+        </select>
+
+        <label class="mt-5 block text-sm font-bold" for="content">Primary content</label>
+        <select id="content" name="content" class="mt-2 w-full appearance-none rounded-xl border border-pine/30 bg-cream px-4 py-3 text-lg">
+          <option value="announcements">Announcements, events, and welcome messages</option>
+          <option value="kids">Kids check-in and classroom information</option>
+          <option value="livestream">Livestream or live video</option>
+          <option value="wayfinding">Wayfinding and room schedules</option>
+          <option value="mixed">A mix of images, video, web, and live content</option>
+        </select>
+
+        <fieldset class="mt-7">
+          <legend class="text-sm font-bold">Required outcomes</legend>
+          <div class="mt-3 space-y-2">
+            {priorities.map(([value, label], index) => (
+              <label class="flex items-start gap-3 rounded-2xl bg-mint/50 p-3 text-sm font-semibold">
+                <input type="checkbox" name="priority" value={value} checked={index < 4} class="mt-0.5 size-5 accent-pine" />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </form>
+
+      <section>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div><p class="eyebrow">Generated brief</p><h2 class="mt-2 font-serif text-3xl font-bold">Use this in every vendor conversation</h2></div>
+          <span class="rounded-full bg-mint px-3 py-1 text-xs font-bold text-pine">Browser-only</span>
+        </div>
+        <textarea id="brief" readonly class="mt-6 min-h-[46rem] w-full rounded-3xl border border-pine/20 bg-white p-6 font-mono text-sm leading-6 text-ink shadow-sm" aria-label="Generated church digital signage requirements brief"></textarea>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button id="copyBrief" type="button" class="rounded-full bg-coral px-5 py-3 text-sm font-bold text-white hover:bg-[#ca5439]">Copy requirements</button>
+          <button id="printBrief" type="button" class="rounded-full border border-pine/30 px-5 py-3 text-sm font-bold text-pine hover:bg-mint">Print or save PDF</button>
+          <p id="briefStatus" class="text-sm font-semibold text-moss" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="mt-8 rounded-3xl bg-pine p-7 text-white">
+          <p class="text-xs font-bold uppercase tracking-widest text-mint">After requirements</p>
+          <h2 class="mt-3 font-serif text-3xl font-bold">Compare the options on the same assumptions.</h2>
+          <p class="mt-3 text-sm leading-6 text-white/75">Use the screen count and hardware decision above in the partner-neutral marketplace and cost calculator.</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href={withBase('/compare/')} class="rounded-full bg-sun px-5 py-3 text-sm font-bold text-ink no-underline">Compare software</a>
+            <a href={withBase('/tools/cost-calculator/')} class="rounded-full border border-white/40 px-5 py-3 text-sm font-bold text-white no-underline">Estimate cost</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="prose-guide mt-14 border-t border-pine/20 pt-2">
+      <h2>Acceptance tests worth requiring</h2>
+      <ul>
+        <li>A rotating volunteer can publish and correct an announcement without administrator access.</li>
+        <li>Every player resumes the correct playlist after a power interruption.</li>
+        <li>Downloaded content keeps playing during a temporary internet outage, if offline playback is required.</li>
+        <li>The team can identify an offline screen remotely before Sunday traffic arrives.</li>
+        <li>An urgent message can replace normal content and later return to the schedule.</li>
+        <li>The quoted price separates software, players, shipping, storage, support, training, taxes, and optional add-ons.</li>
+      </ul>
+      <p>Do not use a lobby-signage product for worship lyrics or stage presentation unless the vendor explicitly supports that workflow. Test the exact TV, player, Wi-Fi, content, and restart sequence before expanding beyond a pilot screen.</p>
+    </section>
+  </section>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#rfpForm')!;
+    const brief = document.querySelector<HTMLTextAreaElement>('#brief')!;
+    const copyButton = document.querySelector<HTMLButtonElement>('#copyBrief')!;
+    const printButton = document.querySelector<HTMLButtonElement>('#printBrief')!;
+    const status = document.querySelector<HTMLElement>('#briefStatus')!;
+
+    const hardwareLabels: Record<string, string> = {
+      unknown: 'Hardware has not been selected; vendors must identify supported options and limitations.',
+      reuse: 'Reuse existing TVs or players where the vendor explicitly supports the exact models.',
+      consumer: 'Use consumer streaming players; disclose boot, sleep, remote-management, and operating-system limitations.',
+      dedicated: 'Use dedicated commercial signage players with remote monitoring and automatic recovery.',
+      soc: 'Use commercial displays with built-in signage players; confirm exact model and firmware support.',
+      mixed: 'Support a mixed fleet across locations from one management console.',
+    };
+    const contentLabels: Record<string, string> = {
+      announcements: 'Announcements, events, welcome messages, images, and scheduled video',
+      kids: 'Kids check-in guidance, classroom information, and scheduled media',
+      livestream: 'Live video or HLS livestreams; vendor must document source and autoplay limitations',
+      wayfinding: 'Wayfinding, room schedules, directories, and event changes',
+      mixed: 'Images, video, web pages, dashboards, calendars, and live content',
+    };
+    const priorityLabels: Record<string, string> = {
+      volunteer: 'A rotating volunteer can publish and correct content without administrator access.',
+      offline: 'Previously downloaded content continues during a temporary internet outage.',
+      restart: 'Players resume the assigned content automatically after power or network loss.',
+      scheduling: 'Weekly recurring schedules and one-time exceptions are supported.',
+      roles: 'Administrators and content editors have separate permissions.',
+      emergency: 'An urgent message can override scheduled content and later restore it.',
+      monitoring: 'Staff can see player status remotely and receive offline alerts.',
+      multicampus: 'Screens, playlists, users, and permissions can be grouped by campus.',
+      integrations: 'The vendor documents supported calendar, web, livestream, and dashboard integrations.',
+      accessibility: 'Templates support readable type, contrast, captions, and accessible content practices.',
+    };
+
+    function render() {
+      const data = new FormData(form);
+      const screens = Math.max(1, Number(data.get('screens')) || 1);
+      const locations = Math.max(1, Number(data.get('locations')) || 1);
+      const selected = data.getAll('priority').map((value) => `- ${priorityLabels[String(value)]}`);
+      const content = contentLabels[String(data.get('content'))];
+      const hardware = hardwareLabels[String(data.get('hardware'))];
+      const lines = [
+        'CHURCH DIGITAL SIGNAGE REQUIREMENTS BRIEF',
+        '',
+        'Scope',
+        `- ${screens} screen${screens === 1 ? '' : 's'} across ${locations} location${locations === 1 ? '' : 's'}.`,
+        `- Primary content: ${content}.`,
+        `- Hardware approach: ${hardware}`,
+        '- This is for lobby, hallway, classroom, kids-area, or administrative signage—not worship lyrics or stage presentation.',
+        '',
+        'Required outcomes',
+        ...(selected.length ? selected : ['- Vendor must identify the minimum reliable operating requirements.']),
+        '',
+        'Vendor response requested',
+        '- Supported player/display models and required operating-system versions.',
+        '- Native-app, browser, or dedicated-player path for each proposed device.',
+        '- Offline playback, launch-on-boot, sleep prevention, and recovery behavior.',
+        '- User roles, approval workflow, audit history, and multi-factor authentication options.',
+        '- Content formats, storage limits, livestream requirements, and integration limits.',
+        '- Support hours, escalation path, service commitments, and training included.',
+        '- Itemized first-year and three-year price: software, hardware, shipping, storage, support, training, taxes, and add-ons.',
+        '- Nonprofit pricing, contract length, renewal terms, cancellation process, and data export.',
+        '- Security documentation, subprocessors, data location, retention, and deletion process.',
+        '',
+        'Pilot acceptance test',
+        '- Run one real screen through a normal week before purchasing the full deployment.',
+        '- Demonstrate publishing, scheduling, a last-minute correction, power recovery, network loss, and remote status.',
+        '- Record any feature or content that behaves differently on the exact proposed hardware.',
+        '',
+        'Generated with Church Screen Kit. Verify every requirement and vendor claim before purchase.',
+      ];
+      brief.value = lines.join('\n');
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(brief.value);
+        status.textContent = 'Requirements copied.';
+      } catch {
+        brief.select();
+        status.textContent = 'Select and copy the highlighted text.';
+      }
+    });
+    printButton.addEventListener('click', () => window.print());
+    render();
+  </script>
+</BaseLayout>
