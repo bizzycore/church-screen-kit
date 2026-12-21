@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import affiliates from '../../data/affiliates.json';
+import deviceData from '../../data/device-support.json';
+import { withBase } from '../../lib/paths';
+
+const fit: Record<string, { label: string; caution: string }> = {
+  yodeck: {
+    label: 'Free first-screen path and dedicated-player option',
+    caution: 'Player inclusion or credit depends on annual plan and eligibility; verify shipping and current terms.',
+  },
+  kitcast: {
+    label: 'Apple TV and mixed-device church networks',
+    caution: 'No free single-screen plan is shown in this pricing snapshot; hardware is separate.',
+  },
+  'display-now': {
+    label: 'Low-cost Fire TV or Android/Google TV deployments',
+    caution: 'This site uses the one-time friend-referral program, not a support-bearing reseller relationship.',
+  },
+  easysignage: {
+    label: 'One free screen and broad bring-your-own-device support',
+    caution: 'Consumer smart TVs and commercial signage displays can have different support; verify the exact model.',
+  },
+  'planning-center': {
+    label: 'Churches already using Planning Center events and announcements',
+    caution: 'Screens is in gradual beta; access is not immediate, features can change, and Fire TV, Chrome TV, and Roku are unsupported.',
+  },
+};
+
+const affiliateProducts = Object.values(affiliates).map((item) => {
+  const support = deviceData.products.find((product) => product.slug === item.slug)?.support || {};
+  return {
+    slug: item.slug,
+    merchant: item.merchant,
+    monthly: item.pricing.entryMonthlyPerScreenUsd,
+    singleFree: item.pricing.singleScreenFree,
+    billingNote: item.pricing.billingNote,
+    support,
+    fit: fit[item.slug],
+    affiliate: true,
+    url: '',
+    annualByScreens: null,
+  };
+});
+const planningCenterSource = deviceData.products.find((product) => product.slug === 'planning-center');
+const products = [
+  ...affiliateProducts,
+  {
+    slug: 'planning-center',
+    merchant: 'Planning Center Screens',
+    monthly: 0,
+    singleFree: true,
+    billingNote: 'One screen is free. This estimate uses the $15/month five-screen tier for 3–5 screens and the $32/month 12-screen tier for 10 screens.',
+    support: planningCenterSource?.support || {},
+    fit: fit['planning-center'],
+    affiliate: false,
+    url: 'https://www.planningcenter.com/screens',
+    annualByScreens: { 1: 0, 3: 180, 5: 180, 10: 384 },
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Church digital signage software comparison',
+  itemListElement: products.map((product, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: product.merchant,
+  })),
+};
+---
+
+<BaseLayout title="Compare church digital signage software | Church Screen Kit" description="Compare Planning Center Screens, Yodeck, Kitcast, Display NOW, and EasySignage by screen count, annual software estimate, existing hardware, and buyer fit." schema={schema}>
+  <section class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <p class="eyebrow">Side-by-side buyer marketplace</p>
+    <h1 class="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">Compare church digital signage options on the same assumptions.</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Set your screen count and existing player. We rank documented compatibility first, then the estimated entry software cost—never the commission rate.</p>
+    <div class="mt-8 max-w-4xl"><Disclosure /></div>
+
+    <form id="compareControls" class="grid gap-5 rounded-3xl border border-pine/20 bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8">
+      <div>
+        <label class="block text-sm font-bold" for="screens">Number of screens</label>
+        <select id="screens" name="screens" class="mt-2 w-full appearance-none rounded-xl border border-pine/30 bg-cream px-4 py-3 text-lg">
+          <option value="1">1 screen</option>
+          <option value="3" selected>3 screens</option>
+          <option value="5">5 screens</option>
+          <option value="10">10 screens</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-bold" for="device">Existing player or display</label>
+        <select id="device" name="device" class="mt-2 w-full appearance-none rounded-xl border border-pine/30 bg-cream px-4 py-3 text-lg">
+          <option value="any">No hardware preference</option>
+          {deviceData.devices.map((device) => <option value={device.slug}>{device.label}</option>)}
+        </select>
+      </div>
+    </form>
+
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <p id="summary" class="text-sm font-semibold text-moss" aria-live="polite"></p>
+      <p class="text-xs text-slate-500">Pricing and compatibility reviewed December 21, 2026.</p>
+    </div>
+    <div id="comparisonResults" class="mt-5 grid gap-5 lg:grid-cols-2" aria-live="polite"></div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <a href={withBase('/tools/cost-calculator/')} class="rounded-3xl bg-pine p-7 text-white no-underline">
+        <span class="text-xs font-bold uppercase tracking-widest text-mint">Next decision</span>
+        <strong class="mt-3 block font-serif text-3xl">Model hardware and multi-year cost</strong>
+        <span class="mt-4 block text-sm text-white/75">Add player assumptions and compare one-, three-, or five-year totals.</span>
+      </a>
+      <a href={withBase('/tools/device-compatibility-picker/')} class="rounded-3xl border border-pine/20 bg-white p-7 no-underline">
+        <span class="eyebrow">Need more device detail?</span>
+        <strong class="mt-3 block font-serif text-3xl text-ink">Open the compatibility picker</strong>
+        <span class="mt-4 block text-sm text-slate-600">See source notes and browser-only or unsupported routes.</span>
+      </a>
+    </div>
+
+    <section class="prose-guide mt-14 border-t border-pine/20 pt-2">
+      <h2>How this comparison works</h2>
+      <p>The tool uses the entry annual-billing price stored in the site’s verified affiliate configuration. A one-screen free estimate appears only when the merchant publishes a free single-screen route. Taxes, nonprofit discounts, storage, premium features, hardware, shipping, and contract differences are excluded.</p>
+      <p>Compatibility comes from official vendor documentation. “Verify” means the cited source did not establish the exact route; it does not prove incompatibility. Use the detailed picker before buying a player.</p>
+      <p>No hands-on product testing or customer review is claimed. Product order changes only from the selected compatibility status and estimated software cost.</p>
+    </section>
+  </section>
+
+  <script define:vars={{ products, deviceData, base: import.meta.env.BASE_URL.replace(/\/$/, '') }}>
+    const controls = document.querySelector('#compareControls');
+    const results = document.querySelector('#comparisonResults');
+    const summary = document.querySelector('#summary');
+    const screenControl = document.querySelector('#screens');
+    const deviceControl = document.querySelector('#device');
+    const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    const rank = { yes: 0, browser: 1, unknown: 2, no: 3 };
+    const statusLabel = { yes: 'Officially listed', browser: 'Browser route', unknown: 'Verify exact device', no: 'Explicitly unsupported' };
+    const statusTone = { yes: 'bg-mint text-pine', browser: 'bg-[#fff8df] text-ink', unknown: 'bg-slate-100 text-slate-700', no: 'bg-[#fff0eb] text-[#8a3527]' };
+
+    function render() {
+      const screens = Number(screenControl.value);
+      const device = deviceControl.value;
+      const selectedDevice = deviceData.devices.find((item) => item.slug === device);
+      const compared = products.map((product) => {
+        const annual = product.annualByScreens
+          ? product.annualByScreens[screens]
+          : (product.singleFree && screens === 1 ? 0 : product.monthly * screens * 12);
+        const status = device === 'any' ? 'unknown' : (product.support[device] || 'unknown');
+        return { ...product, annual, status };
+      }).sort((a, b) => {
+        if (device !== 'any' && rank[a.status] !== rank[b.status]) return rank[a.status] - rank[b.status];
+        return a.annual - b.annual;
+      });
+
+      summary.textContent = selectedDevice
+        ? `Ranked for ${screens} screen${screens === 1 ? '' : 's'} using documented ${selectedDevice.label} compatibility first.`
+        : `Ranked for ${screens} screen${screens === 1 ? '' : 's'} by estimated entry software cost.`;
+
+      results.innerHTML = compared.map((product, index) => {
+        const compatibility = device === 'any' ? '' : `<span class="rounded-full px-3 py-1 text-xs font-bold ${statusTone[product.status]}">${statusLabel[product.status]}</span>`;
+        const cost = product.annual === 0 ? 'Free-plan estimate' : `${money.format(product.annual)}/year`;
+        const href = product.affiliate ? `${base}/go/${product.slug}/` : product.url;
+        const rel = product.affiliate ? 'nofollow sponsored' : 'noopener';
+        const relationship = product.affiliate ? '' : '<span class="mt-2 block text-xs font-bold text-moss">Independent option — no affiliate relationship</span>';
+        return `<article class="rounded-3xl border border-pine/20 bg-white p-6 shadow-sm sm:p-7">
+          <div class="flex items-start justify-between gap-4">
+            <div><span class="text-xs font-bold uppercase tracking-widest text-moss">Option ${index + 1}</span><h2 class="mt-2 font-serif text-3xl font-bold">${product.merchant}</h2></div>
+            ${compatibility}
+          </div>
+          <p class="mt-5 text-sm font-semibold text-moss">Strong fit when</p>
+          <p class="mt-1 text-lg font-bold text-ink">${product.fit.label}</p>
+          <div class="mt-5 rounded-2xl bg-mint/50 p-4"><span class="text-xs font-bold uppercase tracking-wider text-moss">Estimated entry software</span><strong class="mt-1 block font-serif text-3xl">${cost}</strong></div>
+          <p class="mt-4 text-sm leading-6 text-slate-600">${product.billingNote}</p>
+          <p class="mt-3 text-sm leading-6 text-slate-600"><strong>Check first:</strong> ${product.fit.caution}</p>
+          ${relationship}
+          <a href="${href}" rel="${rel}" class="mt-6 inline-flex rounded-full bg-pine px-5 py-3 text-sm font-bold text-white no-underline hover:bg-ink">Check ${product.merchant}</a>
+        </article>`;
+      }).join('');
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('screens', String(screens));
+      if (device === 'any') url.searchParams.delete('device'); else url.searchParams.set('device', device);
+      window.history.replaceState({}, '', url);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (['1', '3', '5', '10'].includes(params.get('screens'))) screenControl.value = params.get('screens');
+    if (deviceData.devices.some((item) => item.slug === params.get('device'))) deviceControl.value = params.get('device');
+    controls.addEventListener('change', render);
+    render();
+  </script>
+</BaseLayout>
