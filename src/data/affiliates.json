@@ -18,10 +18,10 @@
   "kitcast": {
     "slug": "kitcast",
     "merchant": "Kitcast",
-    "affiliateUrl": "https://dashboard.next.kitcast.tv/signup#_r_chris-f1b0b9",
+    "affiliateUrl": "https://dashboard.next.kitcast.tv/signup?fp_ref=chris-f1b0b9",
     "merchantUrl": "https://kitcast.tv/",
     "status": "active",
-    "commissionNotes": "Partner program advertises 15%+ recurring commission, monthly automatic payouts, self-serve signup, and no minimum quota.",
+    "commissionNotes": "Active self-serve partner enrollment. Dashboard shows 15% recurring commission, a 60-day referral cookie, automatic payouts after reaching $300 awaiting payout, and no minimum sales quota.",
     "applicationUrl": "https://kitcast.tv/digital-signage-reseller",
     "pricing": {
       "entryMonthlyPerScreenUsd": 7,

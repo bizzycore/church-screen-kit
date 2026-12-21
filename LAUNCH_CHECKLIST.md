@@ -7,7 +7,8 @@ The site is live at <https://bizzycore.github.io/church-screen-kit/>. Affiliate 
 Apply with the finished site URL, explain that the audience is church administrators and volunteer communications teams, and disclose that the site uses independent comparisons and a cost calculator.
 
 1. **Kitcast Partner Program** — <https://kitcast.tv/digital-signage-reseller>
-   - Public terms reviewed December 21, 2026: starts at 15% recurring commission, paid monthly, no quota, self-serve signup.
+   - **Active enrollment:** referral link installed December 21, 2026.
+   - Dashboard terms verified December 21, 2026: 15% recurring commission, 60-day cookie, $300 payout threshold, no quota. Payout method is not yet configured.
 2. **Display NOW Referral Partner Program** — <https://displaynow.io/blog/digital-signage-affiliate-program-recurring-commission>
    - Public terms reviewed December 21, 2026: 30% recurring while the customer stays subscribed, 60-day tracking, reviewed application. Hardware is not commissionable and Edge hardware affects first-year commissions.
 3. **EasySignage Affiliate Program** — <https://easysignage.com/digital-signage-affiliate-program/>
@@ -88,7 +89,7 @@ Also submit the calculator to relevant resource roundups only when there is a re
 
 ## 7. Final launch QA
 
-- [ ] All affiliate applications and URLs are approved.
+- [ ] All planned affiliate applications and URLs are approved. Kitcast is active; the other three remain pending.
 - [ ] Every price and claim was rechecked on launch day.
 - [x] Production URL and repository base path are configured.
 - [ ] Homepage links to all three guides and the calculator.
