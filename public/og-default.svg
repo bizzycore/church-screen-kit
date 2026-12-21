@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f5ed"/>
+  <path d="M0 0h1200v22H0z" fill="#e5684a"/>
+  <circle cx="1015" cy="150" r="170" fill="#dcebe3"/>
+  <circle cx="1045" cy="520" r="120" fill="#f4c95d"/>
+  <rect x="720" y="145" width="360" height="250" rx="28" fill="#132622"/>
+  <rect x="755" y="180" width="130" height="85" rx="15" fill="#e5684a"/>
+  <rect x="900" y="180" width="145" height="85" rx="15" fill="#dcebe3"/>
+  <rect x="755" y="280" width="290" height="80" rx="15" fill="#f4c95d"/>
+  <text x="95" y="205" font-family="Avenir Next, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="5" fill="#17483b">CHURCH SCREEN KIT</text>
+  <text x="90" y="285" font-family="Georgia, serif" font-size="66" font-weight="700" fill="#132622">Choose the right</text>
+  <text x="90" y="360" font-family="Georgia, serif" font-size="66" font-weight="700" fill="#132622">signage system.</text>
+  <text x="95" y="430" font-family="Avenir Next, Arial, sans-serif" font-size="28" fill="#4f705d">Practical comparisons + cost calculator</text>
+</svg>

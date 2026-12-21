@@ -1,0 +1,66 @@
+{
+  "yodeck": {
+    "slug": "yodeck",
+    "merchant": "Yodeck",
+    "affiliateUrl": "https://example.com/affiliate/yodeck",
+    "merchantUrl": "https://www.yodeck.com/",
+    "status": "placeholder",
+    "commissionNotes": "Recurring affiliation fee on tracked subscriptions; Yodeck does not publish the percentage on its public partner pages. Eligibility and exact terms must be confirmed during application.",
+    "applicationUrl": "https://www.yodeck.com/partners/",
+    "pricing": {
+      "entryMonthlyPerScreenUsd": 8,
+      "singleScreenFree": true,
+      "billingNote": "Basic plan price shown per screen/month when billed annually; annual plans advertise a player included or a hardware credit."
+    },
+    "lastVerified": "2026-12-21",
+    "verifyBeforePublish": true
+  },
+  "kitcast": {
+    "slug": "kitcast",
+    "merchant": "Kitcast",
+    "affiliateUrl": "https://example.com/affiliate/kitcast",
+    "merchantUrl": "https://kitcast.tv/",
+    "status": "placeholder",
+    "commissionNotes": "Partner program advertises 15%+ recurring commission, monthly automatic payouts, self-serve signup, and no minimum quota.",
+    "applicationUrl": "https://kitcast.tv/digital-signage-reseller",
+    "pricing": {
+      "entryMonthlyPerScreenUsd": 7,
+      "singleScreenFree": false,
+      "billingNote": "Starter plan price shown per screen/month when billed annually; hardware is purchased separately."
+    },
+    "lastVerified": "2026-12-21",
+    "verifyBeforePublish": true
+  },
+  "display-now": {
+    "slug": "display-now",
+    "merchant": "Display NOW",
+    "affiliateUrl": "https://example.com/affiliate/display-now",
+    "merchantUrl": "https://displaynow.io/",
+    "status": "placeholder",
+    "commissionNotes": "Referral program advertises 30% recurring commission while the customer remains subscribed and a 60-day tracking window. Hardware is not commissionable; Edge hardware cost affects first-year commissions.",
+    "applicationUrl": "https://displaynow.io/blog/digital-signage-affiliate-program-recurring-commission",
+    "pricing": {
+      "entryMonthlyPerScreenUsd": 4.99,
+      "singleScreenFree": false,
+      "billingNote": "Basic plan price shown per screen/month when billed annually, for up to 10 screens; software only."
+    },
+    "lastVerified": "2026-12-21",
+    "verifyBeforePublish": true
+  },
+  "easysignage": {
+    "slug": "easysignage",
+    "merchant": "EasySignage",
+    "affiliateUrl": "https://example.com/affiliate/easysignage",
+    "merchantUrl": "https://easysignage.com/",
+    "status": "placeholder",
+    "commissionNotes": "Affiliate program advertises 30% of gross revenue for the first year, a 60-day cookie, PayPal payouts after a 60-day hold, and a $2,000 per-customer cap.",
+    "applicationUrl": "https://easysignage.com/digital-signage-affiliate-program/",
+    "pricing": {
+      "entryMonthlyPerScreenUsd": 5.83,
+      "singleScreenFree": true,
+      "billingNote": "Basic plan price shown per screen/month when billed annually; a one-screen free plan is advertised."
+    },
+    "lastVerified": "2026-12-21",
+    "verifyBeforePublish": true
+  }
+}

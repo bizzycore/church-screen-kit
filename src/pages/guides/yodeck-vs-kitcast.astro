@@ -1,0 +1,39 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import MerchantButton from '../../components/MerchantButton.astro';
+---
+
+<GuideLayout title="Yodeck vs. Kitcast for church digital signage" description="A practical comparison for churches choosing between a free single-screen starting point, included player hardware, broad device support, and predictable paid pricing." kicker="Head-to-head comparison">
+  <p><strong>Short answer:</strong> Yodeck is the more natural first test for one screen or for churches that value an included preconfigured player on annual paid plans. Kitcast is worth a closer look when you already own Apple TV, Fire TV, Android, BrightSign, Samsung, or LG hardware and want a low published entry price across several screens.</p>
+
+  <h2>At-a-glance differences</h2>
+  <table>
+    <thead><tr><th>Question</th><th>Yodeck</th><th>Kitcast</th></tr></thead>
+    <tbody>
+      <tr><td>Published entry price</td><td>$0 for one screen; Basic listed at $8/screen/month billed annually</td><td>Starter listed at $7/screen/month billed annually</td></tr>
+      <tr><td>Hardware approach</td><td>Annual paid plans advertise a Yodeck Player included or a hardware credit</td><td>Use supported hardware you already own or buy it separately</td></tr>
+      <tr><td>Useful church fit</td><td>One-screen trial, simple lobby deployments, teams that want a preconfigured player</td><td>Churches with existing Apple TV or mixed-player fleets</td></tr>
+      <tr><td>Trial</td><td>One free screen after an initial feature trial</td><td>14-day trial advertised with no card required</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Price warning:</strong> These are merchant-published prices reviewed December 21, 2026, not guaranteed quotes. Taxes, nonprofit discounts, add-ons, hardware, and monthly billing can change the total.</p>
+
+  <h2>Choose Yodeck when</h2>
+  <ul>
+    <li>You want to prove the idea on one lobby or welcome screen before adding a subscription.</li>
+    <li>You prefer a preconfigured Raspberry Pi-based player rather than shopping for compatible hardware.</li>
+    <li>Your content plan is mostly images, video, documents, web pages, playlists, and scheduled announcements.</li>
+  </ul>
+  <MerchantButton slug="yodeck" merchant="Yodeck" label="Review Yodeck" />
+
+  <h2>Choose Kitcast when</h2>
+  <ul>
+    <li>Your church already owns Apple TV, Fire TV, Android, BrightSign, compatible Samsung/LG displays, or a device that can run its web player.</li>
+    <li>You want published per-screen pricing without relying on bundled hardware.</li>
+    <li>You expect to need advanced controls such as SSO, API access, audit logs, or MDM and want to evaluate Kitcast Pro.</li>
+  </ul>
+  <MerchantButton slug="kitcast" merchant="Kitcast" label="Review Kitcast" />
+
+  <h2>What to test before committing</h2>
+  <p>Run one real Sunday playlist on the actual player, TV, and Wi-Fi you intend to use. Confirm offline playback, how quickly a volunteer can replace a slide, whether portrait orientation works, and who gets alerted when a player goes offline. Then compare the three-year number, not just the first month.</p>
+</GuideLayout>

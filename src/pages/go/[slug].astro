@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import affiliates from '../../data/affiliates.json';
+
+export function getStaticPaths() {
+  return Object.values(affiliates).map((affiliate) => ({
+    params: { slug: affiliate.slug },
+    props: { affiliate },
+  }));
+}
+
+const { affiliate } = Astro.props;
+const isActive = affiliate.status === 'active' && !affiliate.affiliateUrl.includes('example.com');
+---
+
+<BaseLayout title={`Continue to ${affiliate.merchant} | Church Screen Kit`} description={`Continue to ${affiliate.merchant}. Affiliate link status and disclosure.`} noindex={true} redirectUrl={isActive ? affiliate.affiliateUrl : undefined}>
+  <section class="mx-auto max-w-2xl px-5 py-20 text-center sm:px-8">
+    <p class="eyebrow">Merchant link</p>
+    <h1 class="mt-4 font-serif text-4xl font-semibold">{isActive ? `Taking you to ${affiliate.merchant}` : `${affiliate.merchant} affiliate link pending`}</h1>
+    <p class="mt-5 text-lg leading-8 text-slate-600">
+      {isActive
+        ? 'We may earn a commission if you become a customer. Your price is not increased.'
+        : 'This site has not been approved for this affiliate program yet, so automatic redirection is intentionally disabled.'}
+    </p>
+    <a href={isActive ? affiliate.affiliateUrl : affiliate.merchantUrl} rel="nofollow sponsored" class="mt-8 inline-flex rounded-full bg-pine px-6 py-3.5 font-bold text-white no-underline hover:bg-ink">
+      {isActive ? `Continue to ${affiliate.merchant}` : `Visit ${affiliate.merchant} without affiliate tracking`}
+    </a>
+    {!isActive && <p class="mt-5 text-sm text-coral"><strong>Publisher action:</strong> replace the placeholder URL and set status to “active” in <code>src/data/affiliates.json</code>.</p>}
+  </section>
+  {isActive && <script define:vars={{ url: affiliate.affiliateUrl }}>window.location.replace(url);</script>}
+</BaseLayout>

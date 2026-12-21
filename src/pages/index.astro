@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+
+const guides = [
+  {
+    href: '/guides/yodeck-vs-kitcast/',
+    label: 'Head-to-head',
+    title: 'Yodeck vs. Kitcast for churches',
+    description: 'Compare a free single-screen path and included player against broad hardware support and lower paid entry pricing.',
+  },
+  {
+    href: '/guides/display-now-vs-easysignage/',
+    label: 'Budget comparison',
+    title: 'Display NOW vs. EasySignage',
+    description: 'Two low-cost options for teams that want to reuse Fire TV, Google TV, Android, or smart-display hardware.',
+  },
+  {
+    href: '/guides/church-digital-signage-buying-guide/',
+    label: 'Planning guide',
+    title: 'Choose a church signage setup',
+    description: 'Map one lobby screen, a small campus, or a multi-campus network to the features and hardware that matter.',
+  },
+];
+---
+
+<BaseLayout title="Church Screen Kit | Compare digital signage for churches" description="Plain-English church digital signage comparisons and a cost calculator for lobby, welcome, kids-area, and multi-campus screens.">
+  <section class="paper-grid border-b border-pine/15">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr_.9fr] lg:py-24">
+      <div>
+        <p class="eyebrow">For church admins, communications teams, and volunteers</p>
+        <h1 class="mt-5 max-w-3xl font-serif text-5xl font-semibold leading-[1.04] sm:text-7xl">Put the right message on every screen—without buying the wrong system.</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-700">Compare software, player hardware, and real multi-year cost before your church commits. No enterprise jargon and no assumption that you have an IT department.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={withBase('/tools/cost-calculator/')} class="rounded-full bg-coral px-6 py-3.5 font-bold text-white no-underline shadow-sm hover:bg-[#ca5439]">Estimate your 3-year cost</a>
+          <a href="#guides" class="rounded-full border-2 border-pine px-6 py-3 font-bold text-pine no-underline hover:bg-mint">Compare the options</a>
+        </div>
+        <p class="mt-5 text-sm text-moss">Pricing snapshot reviewed December 21, 2026. Verify live merchant pricing before purchase.</p>
+      </div>
+
+      <div class="self-center rounded-[2rem] border border-pine/20 bg-white p-5 shadow-[0_24px_70px_rgba(19,38,34,.13)]">
+        <div class="rounded-3xl bg-ink p-6 text-white">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <p class="text-sm font-bold uppercase tracking-widest text-white/60">Sunday screen plan</p>
+            <span class="rounded-full bg-mint px-3 py-1 text-xs font-bold text-pine">3 screens</span>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-coral p-5"><p class="text-xs font-bold uppercase tracking-wider text-white/70">Lobby</p><p class="mt-8 font-serif text-2xl font-bold">Welcome & next steps</p></div>
+            <div class="rounded-2xl bg-mint p-5 text-ink"><p class="text-xs font-bold uppercase tracking-wider text-pine/60">Kids</p><p class="mt-8 font-serif text-2xl font-bold">Check-in guidance</p></div>
+            <div class="col-span-2 rounded-2xl bg-[#f4c95d] p-5 text-ink"><p class="text-xs font-bold uppercase tracking-wider text-ink/55">Cafe</p><p class="mt-5 font-serif text-2xl font-bold">Events, groups, and announcements</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8" id="guides">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Start with the decision in front of you</p>
+      <h2 class="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Three guides, one useful calculator</h2>
+    </div>
+    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+      {guides.map((guide) => (
+        <a href={withBase(guide.href)} class="group flex min-h-72 flex-col rounded-3xl border border-pine/20 bg-white p-7 no-underline transition hover:-translate-y-1 hover:shadow-xl">
+          <span class="eyebrow">{guide.label}</span>
+          <h3 class="mt-5 font-serif text-3xl font-semibold leading-tight group-hover:text-pine">{guide.title}</h3>
+          <p class="mt-4 leading-7 text-slate-600">{guide.description}</p>
+          <span class="mt-auto pt-8 text-sm font-bold text-pine underline decoration-pine/30">Read the guide</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 pb-10 sm:px-8">
+    <div class="grid overflow-hidden rounded-[2rem] bg-pine text-white lg:grid-cols-[1fr_.8fr]">
+      <div class="p-8 sm:p-12">
+        <p class="text-xs font-bold uppercase tracking-[.2em] text-mint">Interactive tool</p>
+        <h2 class="mt-4 font-serif text-4xl font-semibold">What will your screen network actually cost?</h2>
+        <p class="mt-5 max-w-xl text-lg leading-8 text-white/75">Enter screen count, time horizon, and hardware needs. The calculator separates subscriptions from one-time player costs and suggests what to verify next.</p>
+        <a href={withBase('/tools/cost-calculator/')} class="mt-8 inline-flex rounded-full bg-sun px-6 py-3.5 font-bold text-ink no-underline hover:bg-white">Open the cost calculator</a>
+      </div>
+      <div class="paper-grid grid place-items-center bg-mint p-8 text-ink sm:p-12">
+        <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-lg">
+          <p class="text-sm font-bold text-moss">Illustrative 3-year view</p>
+          <div class="mt-5 space-y-4">
+            <div><div class="flex justify-between text-sm font-bold"><span>Software</span><span>$756</span></div><div class="mt-2 h-3 rounded-full bg-mint"><div class="h-3 w-3/4 rounded-full bg-pine"></div></div></div>
+            <div><div class="flex justify-between text-sm font-bold"><span>Players</span><span>$150</span></div><div class="mt-2 h-3 rounded-full bg-mint"><div class="h-3 w-1/4 rounded-full bg-coral"></div></div></div>
+          </div>
+          <p class="mt-6 text-xs leading-5 text-slate-500">Example only. The tool uses the current pricing snapshot and labels every assumption.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

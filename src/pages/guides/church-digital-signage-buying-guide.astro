@@ -1,0 +1,39 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import MerchantButton from '../../components/MerchantButton.astro';
+import { withBase } from '../../lib/paths';
+---
+
+<GuideLayout title="How to choose a church digital signage setup" description="A plain-English planning guide for one lobby screen, a small church campus, or a multi-campus signage network." kicker="Church signage planning guide">
+  <p>Start with your screen network and operating reality—not a vendor feature list. The right system is the one your team can update before Sunday, recover after a power outage, and afford for three years.</p>
+
+  <h2>One lobby or welcome screen</h2>
+  <p>Use a free single-screen plan first if your content is simple. Yodeck and EasySignage both advertise one-screen free options. Test your actual TV, player, Wi-Fi, and weekly workflow before buying more hardware.</p>
+  <div class="flex flex-wrap gap-3"><MerchantButton slug="yodeck" merchant="Yodeck" /><MerchantButton slug="easysignage" merchant="EasySignage" /></div>
+
+  <h2>Two to ten screens at one campus</h2>
+  <p>Price becomes per-screen, and hardware consistency starts to matter. Inventory every TV and player before choosing software. If you already own compatible Apple TV, Fire TV, Android, or commercial displays, a software-only plan may minimize the initial cost. If you want preconfigured hardware, include that in the comparison.</p>
+  <ul>
+    <li>List screen location, orientation, resolution, and connection type.</li>
+    <li>Decide whether all screens show one playlist or need separate zones.</li>
+    <li>Assign one content owner and one backup; avoid shared passwords.</li>
+    <li>Test scheduled start-up, offline playback, and recovery after power loss.</li>
+  </ul>
+
+  <h2>Multiple campuses or many volunteers</h2>
+  <p>Roles, screen groups, audit logs, SSO, monitoring, and offline alerts are more valuable than a large template library. Ask for nonprofit and volume pricing, but do not accept a long commitment until one campus passes a live pilot.</p>
+  <div class="flex flex-wrap gap-3"><MerchantButton slug="kitcast" merchant="Kitcast" /><MerchantButton slug="display-now" merchant="Display NOW" /></div>
+
+  <h2>Questions to ask every vendor</h2>
+  <ul>
+    <li>Does every screen require a paid license, including a test screen?</li>
+    <li>What continues playing when internet access fails?</li>
+    <li>Which features move to a higher plan—roles, alerts, dashboards, proof of play, API, or SSO?</li>
+    <li>Who owns included hardware, and what happens if the subscription ends?</li>
+    <li>Is nonprofit pricing available, and does it renew at the same rate?</li>
+  </ul>
+
+  <h2>Build a three-year budget</h2>
+  <p>Include subscription fees, media players, adapters, mounts, replacement devices, and staff or volunteer setup time. The calculator separates the recurring software estimate from the one-time player assumption.</p>
+  <p><a href={withBase('/tools/cost-calculator/')}>Estimate your church signage cost</a></p>
+</GuideLayout>

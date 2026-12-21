@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import affiliates from '../../data/affiliates.json';
+
+const products = Object.values(affiliates).map((item) => ({
+  slug: item.slug,
+  merchant: item.merchant,
+  monthly: item.pricing.entryMonthlyPerScreenUsd,
+  singleFree: item.pricing.singleScreenFree,
+  note: item.pricing.billingNote,
+}));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="Church digital signage cost calculator | Church Screen Kit" description="Estimate one- to five-year digital signage software and player costs for a church with one to twenty screens.">
+  <section class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <p class="eyebrow">Interactive planning tool</p>
+    <h1 class="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">Church digital signage cost calculator</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Compare the recurring software estimate and one-time player cost. This is a planning model—not a quote.</p>
+    <div class="mt-8 max-w-4xl"><Disclosure /></div>
+
+    <div class="grid gap-8 lg:grid-cols-[.72fr_1.28fr]">
+      <form id="calculator" class="rounded-3xl border border-pine/20 bg-white p-6 shadow-sm sm:p-8">
+        <h2 class="font-serif text-2xl font-bold">Your setup</h2>
+        <label class="mt-6 block text-sm font-bold" for="screens">Number of screens</label>
+        <input id="screens" name="screens" type="number" min="1" max="100" value="3" class="mt-2 w-full rounded-xl border border-pine/30 bg-cream px-4 py-3 text-lg" />
+
+        <label class="mt-5 block text-sm font-bold" for="years">Planning horizon</label>
+        <select id="years" name="years" class="mt-2 w-full appearance-none rounded-xl border border-pine/30 bg-cream px-4 py-3 text-lg">
+          <option value="1">1 year</option>
+          <option value="3" selected>3 years</option>
+          <option value="5">5 years</option>
+        </select>
+
+        <label class="mt-5 flex items-start gap-3 rounded-2xl bg-mint/60 p-4 text-sm font-semibold">
+          <input id="needHardware" name="needHardware" type="checkbox" checked class="mt-1 size-5 accent-pine" />
+          <span>We need a media player for each screen</span>
+        </label>
+
+        <label class="mt-5 block text-sm font-bold" for="hardwareCost">Estimated player cost per screen</label>
+        <div class="mt-2 flex rounded-xl border border-pine/30 bg-cream focus-within:ring-2 focus-within:ring-sun">
+          <span class="px-4 py-3 text-lg font-bold text-moss">$</span>
+          <input id="hardwareCost" name="hardwareCost" type="number" min="0" max="2000" value="50" class="w-full bg-transparent px-1 py-3 text-lg outline-none" />
+        </div>
+        <p class="mt-2 text-xs leading-5 text-slate-500">Hardware is an editable assumption. Yodeck advertises a player included or a credit with annual paid plans; eligibility and terms must be verified.</p>
+      </form>
+
+      <section aria-live="polite">
+        <div class="flex items-end justify-between gap-4">
+          <div><p class="eyebrow">Estimated totals</p><h2 class="mt-2 font-serif text-3xl font-bold">Compare the planning range</h2></div>
+          <p class="hidden text-right text-xs leading-5 text-slate-500 sm:block">Pricing reviewed<br />Dec. 21, 2026</p>
+        </div>
+        <div id="results" class="mt-6 grid gap-4 sm:grid-cols-2"></div>
+        <div class="mt-6 rounded-2xl border border-coral/30 bg-[#fff0eb] p-5 text-sm leading-6 text-slate-700">
+          <strong>Verify before publishing or buying:</strong> taxes, nonprofit discounts, monthly-vs-annual rates, free-plan limits, hardware eligibility, shipping, add-ons, and contract terms are not included.
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <script define:vars={{ products, base }}>
+    const form = document.querySelector('#calculator');
+    const results = document.querySelector('#results');
+    const hardwareInput = document.querySelector('#hardwareCost');
+
+    const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+    function render() {
+      const data = new FormData(form);
+      const screens = Math.max(1, Number(data.get('screens')) || 1);
+      const years = Number(data.get('years')) || 3;
+      const needsHardware = data.get('needHardware') === 'on';
+      const playerCost = needsHardware ? Math.max(0, Number(data.get('hardwareCost')) || 0) : 0;
+      hardwareInput.disabled = !needsHardware;
+      hardwareInput.parentElement.classList.toggle('opacity-50', !needsHardware);
+
+      results.innerHTML = products.map((product) => {
+        const software = product.singleFree && screens === 1 ? 0 : product.monthly * screens * 12 * years;
+        const hardware = playerCost * screens;
+        const total = software + hardware;
+        const freeNote = product.singleFree && screens === 1 ? 'Free-plan estimate for one screen' : `${product.monthly.toFixed(2)}/screen/mo snapshot`;
+        return `
+          <article class="rounded-3xl border border-pine/20 bg-white p-6 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-serif text-2xl font-bold">${product.merchant}</h3>
+              <span class="rounded-full bg-mint px-3 py-1 text-xs font-bold text-pine">${freeNote}</span>
+            </div>
+            <p class="mt-6 text-sm font-semibold text-moss">${years}-year planning total</p>
+            <p class="mt-1 font-serif text-4xl font-bold text-ink">${money.format(total)}</p>
+            <dl class="mt-5 space-y-2 border-t border-pine/15 pt-4 text-sm">
+              <div class="flex justify-between gap-4"><dt class="text-slate-500">Software</dt><dd class="font-bold">${money.format(software)}</dd></div>
+              <div class="flex justify-between gap-4"><dt class="text-slate-500">Player assumption</dt><dd class="font-bold">${money.format(hardware)}</dd></div>
+            </dl>
+            <p class="mt-4 text-xs leading-5 text-slate-500">${product.note}</p>
+            <a href="${base}/go/${product.slug}/" rel="nofollow sponsored" class="mt-5 inline-flex rounded-full bg-pine px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-ink">Check ${product.merchant}</a>
+          </article>`;
+      }).join('');
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    render();
+  </script>
+</BaseLayout>

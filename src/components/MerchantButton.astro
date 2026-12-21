@@ -1,0 +1,10 @@
+---
+interface Props {
+  slug: string;
+  merchant: string;
+  label?: string;
+}
+import { withBase } from '../lib/paths';
+const { slug, merchant, label = `Check ${merchant}` } = Astro.props;
+---
+<a href={withBase(`/go/${slug}/`)} rel="nofollow sponsored" class="inline-flex rounded-full bg-pine px-5 py-3 text-sm font-bold text-white no-underline hover:bg-ink">{label}</a>

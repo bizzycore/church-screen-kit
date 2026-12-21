@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+---
+<BaseLayout title="Page not found | Church Screen Kit" description="The requested page could not be found." noindex={true}>
+  <section class="mx-auto max-w-2xl px-5 py-24 text-center sm:px-8">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-4 font-serif text-5xl font-semibold">That screen is blank.</h1>
+    <p class="mt-5 text-lg text-slate-600">The page may have moved. Return to the comparisons and calculator.</p>
+    <a href={withBase('/')} class="mt-8 inline-flex rounded-full bg-pine px-6 py-3.5 font-bold text-white no-underline">Back to Church Screen Kit</a>
+  </section>
+</BaseLayout>
