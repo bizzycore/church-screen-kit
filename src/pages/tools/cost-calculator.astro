@@ -61,6 +61,11 @@ const schema = {
           <p class="hidden text-right text-xs leading-5 text-slate-500 sm:block">Pricing reviewed<br />Dec. 21, 2026</p>
         </div>
         <div id="results" class="mt-6 grid gap-4 sm:grid-cols-2"></div>
+        <div class="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-pine/20 bg-white p-4 shadow-sm">
+          <button id="shareScenario" type="button" class="rounded-full bg-coral px-5 py-2.5 text-sm font-bold text-white hover:bg-[#ca5439]">Share this scenario</button>
+          <button id="copyScenario" type="button" class="rounded-full border border-pine/30 px-5 py-2.5 text-sm font-bold text-pine hover:bg-mint">Copy scenario link</button>
+          <p id="shareStatus" class="text-sm font-semibold text-moss" role="status" aria-live="polite"></p>
+        </div>
         <div class="mt-6 rounded-2xl border border-coral/30 bg-[#fff0eb] p-5 text-sm leading-6 text-slate-700">
           <strong>Verify before publishing or buying:</strong> taxes, nonprofit discounts, monthly-vs-annual rates, free-plan limits, hardware eligibility, shipping, add-ons, and contract terms are not included.
         </div>
@@ -72,8 +77,36 @@ const schema = {
     const form = document.querySelector('#calculator');
     const results = document.querySelector('#results');
     const hardwareInput = document.querySelector('#hardwareCost');
+    const screensInput = document.querySelector('#screens');
+    const yearsInput = document.querySelector('#years');
+    const hardwareToggle = document.querySelector('#needHardware');
+    const shareButton = document.querySelector('#shareScenario');
+    const copyButton = document.querySelector('#copyScenario');
+    const shareStatus = document.querySelector('#shareStatus');
 
     const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+    function scenarioUrl() {
+      const url = new URL(window.location.href);
+      url.search = '';
+      url.searchParams.set('screens', String(Math.max(1, Number(screensInput.value) || 1)));
+      url.searchParams.set('years', String(Number(yearsInput.value) || 3));
+      url.searchParams.set('hardware', hardwareToggle.checked ? 'yes' : 'no');
+      url.searchParams.set('player', String(Math.max(0, Number(hardwareInput.value) || 0)));
+      return url;
+    }
+
+    function loadScenario() {
+      const params = new URLSearchParams(window.location.search);
+      const screens = Number(params.get('screens'));
+      const years = params.get('years');
+      const player = Number(params.get('player'));
+      if (Number.isFinite(screens) && screens >= 1 && screens <= 100) screensInput.value = String(screens);
+      if (['1', '3', '5'].includes(years)) yearsInput.value = years;
+      if (params.get('hardware') === 'no') hardwareToggle.checked = false;
+      if (params.get('hardware') === 'yes') hardwareToggle.checked = true;
+      if (Number.isFinite(player) && player >= 0 && player <= 2000) hardwareInput.value = String(player);
+    }
 
     function render() {
       const data = new FormData(form);
@@ -105,10 +138,44 @@ const schema = {
             <a href="${base}/go/${product.slug}/" rel="nofollow sponsored" class="mt-5 inline-flex rounded-full bg-pine px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-ink">Check ${product.merchant}</a>
           </article>`;
       }).join('');
+      window.history.replaceState({}, '', scenarioUrl());
     }
+
+    async function copyScenario() {
+      await navigator.clipboard.writeText(scenarioUrl().toString());
+      shareStatus.textContent = 'Scenario link copied.';
+    }
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await copyScenario();
+      } catch {
+        shareStatus.textContent = 'Copy failed. Select the URL from your browser address bar.';
+      }
+    });
+
+    shareButton.addEventListener('click', async () => {
+      const screens = Math.max(1, Number(screensInput.value) || 1);
+      const years = Number(yearsInput.value) || 3;
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: 'Church digital signage cost scenario',
+            text: `${screens} screens over ${years} years`,
+            url: scenarioUrl().toString(),
+          });
+          shareStatus.textContent = 'Scenario shared.';
+        } else {
+          await copyScenario();
+        }
+      } catch (error) {
+        if (error?.name !== 'AbortError') shareStatus.textContent = 'Sharing was not completed.';
+      }
+    });
 
     form.addEventListener('input', render);
     form.addEventListener('change', render);
+    loadScenario();
     render();
   </script>
 </BaseLayout>

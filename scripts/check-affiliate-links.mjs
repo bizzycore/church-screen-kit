@@ -24,4 +24,7 @@ for (const [key, item] of Object.entries(affiliates)) {
 }
 
 if (failures) process.exit(1);
-console.log(`Affiliate configuration passed (${Object.keys(affiliates).length} merchants; placeholders remain safely disabled).`);
+const values = Object.values(affiliates);
+const active = values.filter((item) => item.status === 'active').length;
+const placeholders = values.length - active;
+console.log(`Affiliate configuration passed (${active} active; ${placeholders} safely disabled placeholder${placeholders === 1 ? '' : 's'}).`);
