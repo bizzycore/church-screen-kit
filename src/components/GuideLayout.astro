@@ -10,9 +10,20 @@ interface Props {
 }
 
 const { title, description, kicker, updated = 'December 21, 2026' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: '2026-12-21',
+  mainEntityOfPage: canonical,
+  author: { '@type': 'Organization', name: 'BizzyCore' },
+  publisher: { '@type': 'Organization', name: 'BizzyCore' },
+};
 ---
 
-<BaseLayout title={`${title} | Church Screen Kit`} description={description}>
+<BaseLayout title={`${title} | Church Screen Kit`} description={description} schema={schema}>
   <article class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
     <p class="eyebrow">{kicker}</p>
     <h1 class="mt-4 max-w-3xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">{title}</h1>

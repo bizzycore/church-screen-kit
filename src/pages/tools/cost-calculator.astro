@@ -11,9 +11,18 @@ const products = Object.values(affiliates).map((item) => ({
   note: item.pricing.billingNote,
 }));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Church digital signage cost calculator',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any modern web browser',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  description: 'Estimate one- to five-year digital signage software and player costs for a church.',
+};
 ---
 
-<BaseLayout title="Church digital signage cost calculator | Church Screen Kit" description="Estimate one- to five-year digital signage software and player costs for a church with one to twenty screens.">
+<BaseLayout title="Church digital signage cost calculator | Church Screen Kit" description="Estimate one- to five-year digital signage software and player costs for a church with one to twenty screens." schema={schema}>
   <section class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
     <p class="eyebrow">Interactive planning tool</p>
     <h1 class="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">Church digital signage cost calculator</h1>

@@ -10,6 +10,7 @@
     "check": "astro check",
     "audit:links": "node scripts/check-affiliate-links.mjs",
     "audit:freshness": "node scripts/check-content-freshness.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "audit": "npm run check && npm run audit:links && npm run audit:freshness && npm run build"
   },
   "dependencies": {

@@ -10,6 +10,7 @@ interface Props {
   image?: string;
   noindex?: boolean;
   redirectUrl?: string;
+  schema?: Record<string, unknown>;
 }
 
 const {
@@ -18,9 +19,21 @@ const {
   image = '/og-default.svg',
   noindex = false,
   redirectUrl,
+  schema,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(withBase(image), Astro.site);
+const baseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Church Screen Kit',
+  url: new URL(withBase('/'), Astro.site).href,
+  publisher: {
+    '@type': 'Organization',
+    name: 'BizzyCore',
+    email: 'bizzycore@gmail.com',
+  },
+};
 ---
 
 <!doctype html>
@@ -45,6 +58,7 @@ const imageUrl = new URL(withBase(image), Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema || baseSchema)} />
   </head>
   <body>
     <Header />
