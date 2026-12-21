@@ -4,6 +4,15 @@ A static Astro + Tailwind CSS affiliate website for church digital-signage buyer
 
 Production: <https://bizzycore.github.io/church-screen-kit/>
 
+## Free decision tools
+
+- [Compare church digital signage software](https://bizzycore.github.io/church-screen-kit/compare/)
+- [Estimate one-, three-, or five-year signage cost](https://bizzycore.github.io/church-screen-kit/tools/cost-calculator/)
+- [Check device compatibility](https://bizzycore.github.io/church-screen-kit/tools/device-compatibility-picker/)
+- [Build a vendor-neutral signage RFP brief](https://bizzycore.github.io/church-screen-kit/tools/church-digital-signage-rfp-builder/)
+
+These tools run entirely in the browser. Pricing is source-dated and labeled for verification; affiliate relationships are disclosed on every buyer guide and tool page.
+
 ## Local development
 
 ```sh
