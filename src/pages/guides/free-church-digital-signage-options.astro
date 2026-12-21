@@ -1,0 +1,76 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import MerchantButton from '../../components/MerchantButton.astro';
+import freeOptions from '../../data/free-options.json';
+import { withBase } from '../../lib/paths';
+
+const ordinaryOptions = freeOptions.options.filter((option) => !option.affiliateSlug);
+---
+
+<GuideLayout
+  title="5 free church digital signage options for one lobby screen"
+  description="Compare five genuinely different $0 routes for church lobby announcements: cloud free tiers, Planning Center integration, a browser-based church platform, and local self-hosting."
+  kicker="Free church signage comparison"
+>
+  <p><strong>Short answer:</strong> start with the constraint you cannot change. Planning Center Screens fits churches already maintaining content in Planning Center. Yodeck and EasySignage are general-purpose cloud systems with permanent one-screen tiers. WorshipMetrics reuses church presentation content in a TV browser. Eximaro trades cloud convenience for local, offline control.</p>
+
+  <p>“Free” does not mean the same thing across these products. It can mean one screen, a visible logo, beta access, browser-only playback, or software that a technical volunteer installs and maintains. The table below uses current official product and pricing pages reviewed December 21, 2026. It does not claim hands-on testing.</p>
+
+  <div class="not-prose my-7 overflow-x-auto rounded-2xl border border-pine/20 bg-white shadow-sm">
+    <table class="w-full min-w-[64rem] text-left text-sm">
+      <thead class="bg-mint text-pine">
+        <tr>
+          <th class="px-4 py-3">Option</th>
+          <th class="px-4 py-3">What stays at $0</th>
+          <th class="px-4 py-3">Hardware path</th>
+          <th class="px-4 py-3">Important limitation</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-pine/10">
+        {freeOptions.options.map((option) => (
+          <tr>
+            <th class="px-4 py-4 align-top font-bold"><a href={option.sourceUrl}>{option.merchant}</a></th>
+            <td class="px-4 py-4 align-top">{option.freeScope}</td>
+            <td class="px-4 py-4 align-top">{option.hardware}</td>
+            <td class="px-4 py-4 align-top">{option.watchOut}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Choose Planning Center Screens when church data is the product</h2>
+  <p>Planning Center’s advantage is not simply price. It can use announcements, Calendar events, room information, Check-Ins data, lesson videos, and supported HLS livestreams already maintained in Planning Center. The current beta requires an application, remains subject to change, and lists Apple TV, Android TV, and web browsers as supported routes. Its first screen is listed as free after beta, and the current beta is not billed until July 2027.</p>
+  <p><a href={ordinaryOptions.find((option) => option.slug === 'planning-center-screens')?.sourceUrl}>Review Planning Center Screens’ current beta and pricing</a></p>
+
+  <h2>Choose Yodeck when the first screen may become a network</h2>
+  <p>Yodeck starts new accounts with a 30-day evaluation on up to five screens, then allows one Basic screen to remain free. Its important scaling rule is easy to miss: once the account has two or more screens, all registered screens are billed. Use the free screen to test the exact player, TV, content, restart behavior, and volunteer workflow before expanding.</p>
+  <MerchantButton slug="yodeck" merchant="Yodeck" label="Review Yodeck's free-screen route" />
+
+  <h2>Choose EasySignage when device choice matters more than branding</h2>
+  <p>EasySignage’s no-expiration tier covers one screen, 200 MB storage, one user, scheduling, and offline operation across a broad hardware list. The tradeoff is visible: the free plan displays an EasySignage logo every 10 seconds and limits storage, apps, integrations, and users. Confirm that the branding is acceptable in the lobby before building the weekly process around it.</p>
+  <MerchantButton slug="easysignage" merchant="EasySignage" label="Review EasySignage's free plan" />
+
+  <h2>Choose WorshipMetrics when the lobby should reuse Sunday slides</h2>
+  <p>WorshipMetrics’ first signage screen is free and runs from a browser link on a compatible Smart TV. Its distinct value is content reuse: the same Present loops and playlists can feed the lobby screen, reducing the second set of announcements a volunteer has to maintain. The product page sends multi-screen deployments toward Pro or Max, so verify that boundary before adding more displays.</p>
+  <p><a href={ordinaryOptions.find((option) => option.slug === 'worshipmetrics')?.sourceUrl}>Review the current WorshipMetrics signage offer</a></p>
+
+  <h2>Choose Eximaro when local control is worth technical setup</h2>
+  <p>Eximaro has no cloud account or subscription for churches and nonprofits. A Raspberry Pi or 64-bit PC becomes the controller or a display, and everything stays on the local network. That can keep signage running without internet service, but a volunteer must install and maintain Linux-based hardware. Its source-available PolyForm Noncommercial license permits the stated nonprofit use but is not an OSI open-source license.</p>
+  <p><a href={ordinaryOptions.find((option) => option.slug === 'eximaro')?.sourceUrl}>Review Eximaro’s requirements and install route</a></p>
+
+  <h2>A trial is not a free plan</h2>
+  <p>Display NOW’s current pricing page advertises a 14-day no-card trial, followed by paid Basic, Pro, or Edge pricing. Its church landing page also uses “free plan” language, but the controlling pricing page does not list a permanent free tier. Treat it as a trial unless Display NOW confirms otherwise in writing. The same rule applies to every vendor: verify what happens after the evaluation period before installing across the building.</p>
+  <MerchantButton slug="display-now" merchant="Display NOW" label="Check Display NOW's current pricing" />
+
+  <h2>Run a one-screen acceptance test</h2>
+  <ol>
+    <li>Use the actual lobby TV, player, Wi-Fi, and power schedule.</li>
+    <li>Ask a rotating volunteer to publish an announcement and correct a mistake.</li>
+    <li>Restart the TV and player; confirm the right content returns automatically.</li>
+    <li>Disconnect the internet and record what continues playing.</li>
+    <li>Confirm any logo, storage limit, inactive-account rule, or beta restriction.</li>
+    <li>Price the whole network before adding a second screen.</li>
+  </ol>
+  <p><a href={withBase('/tools/church-digital-signage-rfp-builder/')}>Turn these checks into a vendor-ready requirements brief.</a></p>
+</GuideLayout>

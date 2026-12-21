@@ -1,0 +1,55 @@
+{
+  "lastVerified": "2026-12-21",
+  "options": [
+    {
+      "slug": "planning-center-screens",
+      "merchant": "Planning Center Screens",
+      "freeScope": "One screen remains free; beta churches are not charged until July 2027.",
+      "hardware": "Apple TV, Android TV, or a web browser",
+      "bestFor": "Churches already maintaining announcements, events, rooms, or check-in data in Planning Center",
+      "watchOut": "Beta access requires an application. Fire TV, Chrome TV, and Roku are currently listed as unsupported.",
+      "sourceUrl": "https://www.planningcenter.com/screens",
+      "affiliateSlug": null
+    },
+    {
+      "slug": "yodeck",
+      "merchant": "Yodeck",
+      "freeScope": "After a 30-day evaluation of up to five screens, one Basic screen can remain free indefinitely.",
+      "hardware": "Supported smart TVs, streaming devices, or a dedicated Yodeck Player",
+      "bestFor": "A single general-purpose lobby screen that may later grow into a managed network",
+      "watchOut": "When an account grows beyond one screen, all registered screens are billed; the original screen is not deducted.",
+      "sourceUrl": "https://www.yodeck.com/pricing/",
+      "affiliateSlug": "yodeck"
+    },
+    {
+      "slug": "easysignage",
+      "merchant": "EasySignage",
+      "freeScope": "One screen with 200 MB storage, one user, offline operation, and no expiration.",
+      "hardware": "Android, Fire TV, Windows, Linux, Raspberry Pi, web player, and selected commercial displays",
+      "bestFor": "A single screen where broad player choice and offline playback matter",
+      "watchOut": "The free plan displays the EasySignage logo every 10 seconds and limits apps, integrations, storage, and users.",
+      "sourceUrl": "https://easysignage.com/digital-signage-software-pricing/",
+      "affiliateSlug": "easysignage"
+    },
+    {
+      "slug": "worshipmetrics",
+      "merchant": "WorshipMetrics",
+      "freeScope": "The first signage screen is free and uses the same Present loops and playlists as the church's other content.",
+      "hardware": "A Smart TV or other display with a supported web browser",
+      "bestFor": "Churches that want their lobby screen to reuse the slides already built for Sunday",
+      "watchOut": "The official page directs multi-screen deployments to paid Pro or Max plans; verify the current feature boundary before rollout.",
+      "sourceUrl": "https://worshipmetrics.com/signage-display/",
+      "affiliateSlug": null
+    },
+    {
+      "slug": "eximaro",
+      "merchant": "Eximaro",
+      "freeScope": "No subscription or account for churches, nonprofits, and personal use; one local controller can manage multiple displays.",
+      "hardware": "Raspberry Pi 4 or 5, or a 64-bit PC running Raspberry Pi OS Lite or Debian 13",
+      "bestFor": "A technical volunteer who wants local, offline signage without a cloud account",
+      "watchOut": "Installation uses Linux and terminal commands. The PolyForm Noncommercial license is not an OSI open-source license and commercial use needs separate permission.",
+      "sourceUrl": "https://eximaro.com/",
+      "affiliateSlug": null
+    }
+  ]
+}

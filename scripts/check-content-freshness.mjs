@@ -1,5 +1,6 @@
 import affiliates from '../src/data/affiliates.json' with { type: 'json' };
 import deviceSupport from '../src/data/device-support.json' with { type: 'json' };
+import freeOptions from '../src/data/free-options.json' with { type: 'json' };
 import nonAffiliateProducts from '../src/data/non-affiliate-products.json' with { type: 'json' };
 
 const maxAgeDays = Number(process.env.MAX_CONTENT_AGE_DAYS || 45);
@@ -25,6 +26,7 @@ for (const item of Object.values(nonAffiliateProducts)) {
   checkRecord(item.merchant, item.lastVerified, 'ordinary-link product');
 }
 checkRecord('device compatibility matrix', deviceSupport.lastVerified, 'hardware');
+checkRecord('free church signage comparison', freeOptions.lastVerified, 'buyer guide');
 
 if (stale) {
   console.error(`${stale} content record(s) exceed ${maxAgeDays} days. Recheck official pricing, terms, and compatibility sources.`);
