@@ -1,0 +1,59 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import MerchantButton from '../../components/MerchantButton.astro';
+import { withBase } from '../../lib/paths';
+---
+
+<GuideLayout
+  title="Fire TV vs. Raspberry Pi for church digital signage"
+  description="A practical hardware decision guide for churches choosing between a streaming stick and a dedicated Raspberry Pi signage player."
+  kicker="Hardware decision guide"
+>
+  <p><strong>Short answer:</strong> start with a supported Fire TV device when your church already owns one and the content is a straightforward image or video playlist. Choose a preconfigured Raspberry Pi player when you want dedicated hardware, wired Ethernet, and a repeatable setup across several screens. Test either option on the actual church network before standardizing.</p>
+
+  <h2>What is actually different?</h2>
+  <table>
+    <thead><tr><th>Decision</th><th>Fire TV</th><th>Raspberry Pi player</th></tr></thead>
+    <tbody>
+      <tr><td>Setup path</td><td>Install a supported signage app on a compatible streaming device</td><td>Use a preconfigured player or flash and register your own device</td></tr>
+      <tr><td>Network</td><td>Usually Wi-Fi; adapters and capabilities vary by model</td><td>Wi-Fi and Ethernet are commonly available on current dedicated players</td></tr>
+      <tr><td>Best church starting point</td><td>One simple screen using hardware already on hand</td><td>Repeatable lobby, kids-area, or multi-screen deployment</td></tr>
+      <tr><td>Hidden work to check</td><td>App installation, consumer-device updates, remote pairing, and power recovery</td><td>Hardware assembly or shipping, SD-card setup for DIY units, cabling, and enclosure</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Compatibility note:</strong> Yodeck, EasySignage, and Kitcast publish support for Fire TV. Yodeck's dedicated player is built on Raspberry Pi, while EasySignage also lists Raspberry Pi support. Compatibility can vary by exact device generation, operating-system version, plan, and content type.</p>
+
+  <h2>Choose Fire TV when</h2>
+  <ul>
+    <li>Your church already owns a compatible device and wants to validate signage before buying dedicated players.</li>
+    <li>The screen will mainly show scheduled announcements, images, and ordinary video rather than complex dashboards.</li>
+    <li>A volunteer can document app installation, pairing, reboot behavior, and replacement steps for the exact model.</li>
+  </ul>
+
+  <p>Kitcast publishes Fire TV support and is the active affiliate relationship on this site. That commercial relationship does not make Fire TV the right choice for every church.</p>
+  <MerchantButton slug="kitcast" merchant="Kitcast" label="Check Kitcast's supported setup" />
+
+  <h2>Choose a Raspberry Pi player when</h2>
+  <ul>
+    <li>You want a dedicated appliance instead of a general-purpose streaming interface.</li>
+    <li>Wired Ethernet, passive cooling, or consistent hardware across several screens matters.</li>
+    <li>You prefer a preconfigured device rather than asking volunteers to build and maintain a DIY image.</li>
+  </ul>
+
+  <p>Yodeck currently describes its 1GB Raspberry Pi-based player as included with annual Basic subscriptions and its 4GB Player Plus with annual Premium and Enterprise subscriptions. Hardware, shipping, region, and plan eligibility must be checked before purchase.</p>
+  <MerchantButton slug="yodeck" merchant="Yodeck" label="Check Yodeck's player options" />
+
+  <h2>Run this Sunday-morning test</h2>
+  <ol>
+    <li>Build a real playlist with the largest video and web content you expect to use.</li>
+    <li>Disconnect internet access long enough to confirm what continues playing.</li>
+    <li>Cut power, restore it, and time how long the intended content takes to return.</li>
+    <li>Have a volunteer replace one announcement without administrator credentials.</li>
+    <li>Confirm portrait mode, audio behavior, scheduled screen-off periods, and remote status reporting.</li>
+  </ol>
+
+  <h2>Compare the full cost</h2>
+  <p>Do not compare only the sticker price of a streaming stick and a Raspberry Pi board. Include the enclosure, power supply, HDMI cable, Ethernet adapter if needed, shipping, replacement stock, setup time, and the signage subscription.</p>
+  <p><a href={withBase('/tools/cost-calculator/')}>Model the church's one-, three-, or five-year signage cost.</a></p>
+</GuideLayout>
