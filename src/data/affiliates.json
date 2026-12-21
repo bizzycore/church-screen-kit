@@ -2,10 +2,10 @@
   "yodeck": {
     "slug": "yodeck",
     "merchant": "Yodeck",
-    "affiliateUrl": "https://example.com/affiliate/yodeck",
+    "affiliateUrl": "https://www.yodeck.com/?ref=odmwyjd",
     "merchantUrl": "https://www.yodeck.com/",
-    "status": "placeholder",
-    "commissionNotes": "Dedicated affiliate-only program publishes 20% of net collected subscription revenue for up to one year per referred customer; program summary also describes hardware purchase commission. $300 payout threshold via PayPal or bank transfer; full affiliate agreement controls. Tracked URL pending authenticated dashboard confirmation.",
+    "status": "active",
+    "commissionNotes": "Verified active Yodeck affiliate enrollment. Full agreement states 20% of net collected subscription revenue for up to one year per referred customer; program summary also describes hardware purchase commission. $300 payout threshold via PayPal or bank transfer; full affiliate agreement controls. No self-referral.",
     "applicationUrl": "https://www.yodeck.com/affiliate/",
     "pricing": {
       "entryMonthlyPerScreenUsd": 8,
