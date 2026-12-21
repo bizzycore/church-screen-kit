@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import deviceData from '../../data/device-support.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Church digital signage device compatibility picker',
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Any modern web browser',
+  offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+  description: 'Find digital signage platforms that explicitly support hardware a church already owns.',
+};
+---
+
+<BaseLayout title="Church digital signage device compatibility picker | Church Screen Kit" description="Choose a Fire TV, Apple TV, Raspberry Pi, commercial display, or other player and see which church digital signage options officially list support." schema={schema}>
+  <section class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+    <p class="eyebrow">Free hardware-first decision tool</p>
+    <h1 class="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">Which signage software works with the device your church already owns?</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Choose a player or display. The picker shows only support documented by the vendor, separates native/listed support from a browser route, and flags everything else for confirmation.</p>
+    <div class="mt-8 max-w-4xl"><Disclosure /></div>
+
+    <div class="grid gap-8 lg:grid-cols-[.72fr_1.28fr]">
+      <form id="devicePicker" class="rounded-3xl border border-pine/20 bg-white p-6 shadow-sm sm:p-8">
+        <h2 class="font-serif text-2xl font-bold">Your existing hardware</h2>
+        <label class="mt-6 block text-sm font-bold" for="device">Player or display</label>
+        <select id="device" name="device" class="mt-2 w-full appearance-none rounded-xl border border-pine/30 bg-cream px-4 py-3 text-lg">
+          {deviceData.devices.map((device, index) => <option value={device.slug} selected={index === 0}>{device.label}</option>)}
+        </select>
+        <div class="mt-5 rounded-2xl bg-mint/60 p-4 text-sm leading-6 text-slate-700">
+          <strong>Before installing:</strong> <span id="deviceNote"></span>
+        </div>
+        <p class="mt-5 text-xs leading-5 text-slate-500">Support snapshot reviewed December 21, 2026. A listed platform can still have model, operating-system, feature, or content limitations.</p>
+      </form>
+
+      <section aria-live="polite">
+        <p class="eyebrow">Verified compatibility snapshot</p>
+        <h2 id="resultTitle" class="mt-2 font-serif text-3xl font-bold">Options for your device</h2>
+        <div id="results" class="mt-6 grid gap-4 sm:grid-cols-2"></div>
+        <div class="mt-6 rounded-2xl border border-coral/30 bg-[#fff0eb] p-5 text-sm leading-6 text-slate-700">
+          <strong>Unknown does not mean incompatible.</strong> It means the cited official source did not give us enough evidence to recommend that route. Ask the vendor about your exact model before buying hardware or a subscription.
+        </div>
+      </section>
+    </div>
+
+    <section class="mt-14 border-t border-pine/20 pt-10">
+      <h2 class="font-serif text-3xl font-bold">Official compatibility sources</h2>
+      <ul class="mt-5 grid gap-3 text-sm leading-6 text-slate-700 sm:grid-cols-2">
+        {deviceData.products.map((product) => (
+          <li class="rounded-2xl border border-pine/15 bg-white p-4">
+            <a href={product.source} rel="noopener" class="font-bold text-pine underline">{product.merchant}</a>
+            <span class="block mt-1">{product.sourceNote}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </section>
+
+  <script define:vars={{ deviceData, base }}>
+    const picker = document.querySelector('#device');
+    const results = document.querySelector('#results');
+    const resultTitle = document.querySelector('#resultTitle');
+    const deviceNote = document.querySelector('#deviceNote');
+    const statusCopy = {
+      yes: { label: 'Officially listed', tone: 'bg-mint text-pine', detail: 'The cited vendor source explicitly lists this platform or playback route.' },
+      browser: { label: 'Browser route', tone: 'bg-[#fff8df] text-ink', detail: 'A web-browser path is documented or reasonably direct, but it may not match native-app features.' },
+      no: { label: 'Explicitly unsupported', tone: 'bg-[#fff0eb] text-[#8a3527]', detail: 'The vendor explicitly says this route is not supported.' },
+      unknown: { label: 'Verify with vendor', tone: 'bg-slate-100 text-slate-700', detail: 'The cited source does not verify this exact route.' },
+    };
+
+    function render() {
+      const selected = deviceData.devices.find((item) => item.slug === picker.value);
+      deviceNote.textContent = selected.note;
+      resultTitle.textContent = `Options for ${selected.label}`;
+      const ranked = [...deviceData.products].sort((a, b) => {
+        const rank = { yes: 0, browser: 1, unknown: 2, no: 3 };
+        return rank[a.support[selected.slug]] - rank[b.support[selected.slug]];
+      });
+      results.innerHTML = ranked.map((product) => {
+        const status = product.support[selected.slug];
+        const copy = statusCopy[status];
+        const href = product.affiliate ? `${base}/go/${product.slug}/` : product.url;
+        const rel = product.affiliate ? 'nofollow sponsored' : 'noopener';
+        const action = status === 'yes' || status === 'browser' ? `Check ${product.merchant}` : `Verify with ${product.merchant}`;
+        return `<article class="rounded-3xl border border-pine/20 bg-white p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="font-serif text-2xl font-bold">${product.merchant}</h3>
+            <span class="rounded-full px-3 py-1 text-xs font-bold ${copy.tone}">${copy.label}</span>
+          </div>
+          <p class="mt-4 text-sm leading-6 text-slate-600">${copy.detail}</p>
+          <p class="mt-3 text-xs leading-5 text-slate-500">${product.sourceNote}</p>
+          <a href="${href}" rel="${rel}" class="mt-5 inline-flex rounded-full bg-pine px-4 py-2.5 text-sm font-bold text-white no-underline hover:bg-ink">${action}</a>
+        </article>`;
+      }).join('');
+      const url = new URL(window.location.href);
+      url.searchParams.set('device', selected.slug);
+      window.history.replaceState({}, '', url);
+    }
+
+    const requested = new URLSearchParams(window.location.search).get('device');
+    if (deviceData.devices.some((item) => item.slug === requested)) picker.value = requested;
+    picker.addEventListener('change', render);
+    render();
+  </script>
+</BaseLayout>

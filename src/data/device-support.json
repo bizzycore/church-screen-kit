@@ -1,0 +1,119 @@
+{
+  "lastVerified": "2026-12-21",
+  "devices": [
+    { "slug": "fire-tv", "label": "Amazon Fire TV", "note": "Check the exact model and operating system. New hardware can change app compatibility." },
+    { "slug": "android-tv", "label": "Android TV or Google TV", "note": "Confirm the device's Android version and whether the vendor app is available in its store." },
+    { "slug": "apple-tv", "label": "Apple TV", "note": "Confirm the required tvOS version before deployment." },
+    { "slug": "raspberry-pi", "label": "Raspberry Pi", "note": "Confirm the supported Pi model, image, storage, and power requirements." },
+    { "slug": "samsung-tizen", "label": "Samsung Tizen commercial display", "note": "Consumer Samsung TVs and commercial SSSP/Tizen displays are not interchangeable." },
+    { "slug": "lg-webos", "label": "LG webOS commercial display", "note": "Verify the display is a supported commercial-signage model, not only a consumer smart TV." },
+    { "slug": "windows", "label": "Windows PC", "note": "Confirm the supported Windows version, kiosk behavior, and automatic restart setup." },
+    { "slug": "chromeos", "label": "ChromeOS device", "note": "Confirm whether support is native, kiosk-based, or browser-only." },
+    { "slug": "brightsign", "label": "BrightSign player", "note": "Check the exact model and firmware against the vendor's compatibility list." },
+    { "slug": "browser", "label": "Device with a modern web browser", "note": "Browser playback can have different offline, autoplay, kiosk, and remote-control limits than a native app." },
+    { "slug": "roku", "label": "Roku", "note": "No product in this snapshot publishes a verified native Roku route. Do not buy based on a generic smart-TV claim." }
+  ],
+  "products": [
+    {
+      "slug": "planning-center",
+      "merchant": "Planning Center Screens",
+      "affiliate": false,
+      "url": "https://www.planningcenter.com/screens",
+      "support": {
+        "fire-tv": "no",
+        "android-tv": "yes",
+        "apple-tv": "yes",
+        "raspberry-pi": "unknown",
+        "samsung-tizen": "browser",
+        "lg-webos": "browser",
+        "windows": "browser",
+        "chromeos": "unknown",
+        "brightsign": "unknown",
+        "browser": "yes",
+        "roku": "no"
+      },
+      "source": "https://www.planningcenter.com/screens",
+      "sourceNote": "Official page lists Apple TV, Android TV, and web browsers; it explicitly excludes Fire TV, Chrome TV, and Roku."
+    },
+    {
+      "slug": "yodeck",
+      "merchant": "Yodeck",
+      "affiliate": true,
+      "support": {
+        "fire-tv": "yes",
+        "android-tv": "yes",
+        "apple-tv": "unknown",
+        "raspberry-pi": "yes",
+        "samsung-tizen": "yes",
+        "lg-webos": "yes",
+        "windows": "yes",
+        "chromeos": "yes",
+        "brightsign": "yes",
+        "browser": "yes",
+        "roku": "unknown"
+      },
+      "source": "https://www.yodeck.com/docs/user-manual/what-hardware-players-does-yodeck-support-for-playback/",
+      "sourceNote": "Official hardware table lists Raspberry Pi, Android, FireOS, Tizen, webOS, Windows, ChromeOS, BrightSign, and web players."
+    },
+    {
+      "slug": "kitcast",
+      "merchant": "Kitcast",
+      "affiliate": true,
+      "support": {
+        "fire-tv": "yes",
+        "android-tv": "yes",
+        "apple-tv": "yes",
+        "raspberry-pi": "unknown",
+        "samsung-tizen": "yes",
+        "lg-webos": "yes",
+        "windows": "browser",
+        "chromeos": "yes",
+        "brightsign": "yes",
+        "browser": "yes",
+        "roku": "unknown"
+      },
+      "source": "https://kitcast.tv/how-it-works",
+      "sourceNote": "Official platform page lists Apple TV, Android, Fire TV, BrightSign, Samsung, LG, ChromeOS, Mac, and web-browser playback."
+    },
+    {
+      "slug": "display-now",
+      "merchant": "Display NOW",
+      "affiliate": true,
+      "support": {
+        "fire-tv": "yes",
+        "android-tv": "yes",
+        "apple-tv": "unknown",
+        "raspberry-pi": "unknown",
+        "samsung-tizen": "browser",
+        "lg-webos": "unknown",
+        "windows": "unknown",
+        "chromeos": "unknown",
+        "brightsign": "unknown",
+        "browser": "unknown",
+        "roku": "unknown"
+      },
+      "source": "https://help.displaynow.io/help/choosing-a-tv-/-tv-options",
+      "sourceNote": "Official help page lists Fire TV and Android/Google TV, plus Samsung Tizen through a web browser with reduced functionality."
+    },
+    {
+      "slug": "easysignage",
+      "merchant": "EasySignage",
+      "affiliate": true,
+      "support": {
+        "fire-tv": "yes",
+        "android-tv": "yes",
+        "apple-tv": "unknown",
+        "raspberry-pi": "yes",
+        "samsung-tizen": "yes",
+        "lg-webos": "yes",
+        "windows": "yes",
+        "chromeos": "yes",
+        "brightsign": "yes",
+        "browser": "yes",
+        "roku": "no"
+      },
+      "source": "https://easysignage.com/how-to/getting-started/which-devices-can-run-digital-signage/",
+      "sourceNote": "Official device page lists Android TV, Tizen, webOS, Windows, BrightSign, Fire TV, ChromeOS, Raspberry Pi, Google TV, Linux, and a web player; its FAQ says Roku is unsupported."
+    }
+  ]
+}
