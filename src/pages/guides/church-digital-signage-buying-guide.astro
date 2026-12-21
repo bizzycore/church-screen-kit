@@ -2,14 +2,38 @@
 import GuideLayout from '../../components/GuideLayout.astro';
 import MerchantButton from '../../components/MerchantButton.astro';
 import { withBase } from '../../lib/paths';
+import affiliates from '../../data/affiliates.json';
+
+const screenCounts = [1, 3, 5];
+const annualCosts = Object.values(affiliates).map((product) => ({
+  merchant: product.merchant,
+  costs: screenCounts.map((screens) => product.pricing.singleScreenFree && screens === 1
+    ? 0
+    : product.pricing.entryMonthlyPerScreenUsd * screens * 12),
+}));
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 ---
 
-<GuideLayout title="How to choose a church digital signage setup" description="A plain-English planning guide for one lobby screen, a small church campus, or a multi-campus signage network." kicker="Church signage planning guide">
+<GuideLayout title="Free vs paid church digital signage: 1, 3 and 5 screen costs" description="Compare free single-screen church announcements with paid remote management, including transparent annual software estimates for one, three, and five screens." kicker="Church signage planning guide">
   <p>Start with your screen network and operating reality—not a vendor feature list. The right system is the one your team can update before Sunday, recover after a power outage, and afford for three years.</p>
 
   <h2>One lobby or welcome screen</h2>
-  <p>Use a free single-screen plan first if your content is simple. Yodeck and EasySignage both advertise one-screen free options. Test your actual TV, player, Wi-Fi, and weekly workflow before buying more hardware.</p>
+  <p>Use a free single-screen plan first if your content is simple. Yodeck and EasySignage both advertise one-screen free options. A looping MP4 or slide deck loaded by USB can also avoid a subscription, but it requires someone to visit the screen for every change and provides no remote status check. Test your actual TV, player, Wi-Fi, and weekly workflow before buying more hardware.</p>
   <div class="flex flex-wrap gap-3"><MerchantButton slug="yodeck" merchant="Yodeck" /><MerchantButton slug="easysignage" merchant="EasySignage" /></div>
+
+  <h2>What remote management costs at one, three, and five screens</h2>
+  <p>These annual software estimates use the entry per-screen prices reviewed on December 21, 2026. They exclude players, taxes, nonprofit discounts, add-ons, and monthly-versus-annual billing differences. A free plan is counted only where the merchant advertises one free screen.</p>
+  <div class="not-prose my-7 overflow-x-auto rounded-2xl border border-pine/20 bg-white shadow-sm">
+    <table class="w-full min-w-[38rem] text-left text-sm">
+      <thead class="bg-mint text-pine">
+        <tr><th class="px-4 py-3">Software</th>{screenCounts.map((count) => <th class="px-4 py-3">{count} screen{count === 1 ? '' : 's'} / year</th>)}</tr>
+      </thead>
+      <tbody class="divide-y divide-pine/10">
+        {annualCosts.map((row) => <tr><th class="px-4 py-3 font-bold">{row.merchant}</th>{row.costs.map((cost) => <td class="px-4 py-3">{cost === 0 ? 'Free-plan estimate' : dollars.format(cost)}</td>)}</tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p>Remote management starts earning its keep when announcements change frequently, screens are in different buildings, or staff need to confirm playback without walking to each TV. For a single screen updated monthly, USB or a free plan may remain the better operational choice.</p>
 
   <h2>Two to ten screens at one campus</h2>
   <p>Price becomes per-screen, and hardware consistency starts to matter. Inventory every TV and player before choosing software. If you already own compatible Apple TV, Fire TV, Android, or commercial displays, a software-only plan may minimize the initial cost. If you want preconfigured hardware, include that in the comparison.</p>
