@@ -51,7 +51,7 @@ The initial no-cost production URL is `https://bizzycore.github.io/church-screen
 
 1. `astro.config.mjs` uses the GitHub Pages site and repository base path by default.
 2. `src/pages/robots.txt.ts` generates the production sitemap URL.
-3. Replace `public/og-default.svg` with a PNG or JPG social image if a target channel does not preview SVG files.
+3. The default Open Graph preview is `public/og-default.png` at 1200×630, with explicit image type, dimensions, and alt text.
 4. If a custom domain is added later, set `SITE_URL` and `BASE_PATH`, rebuild, and verify every canonical link.
 
 ## 5. Deploy for free
@@ -101,4 +101,5 @@ Also submit the calculator to relevant resource roundups only when there is a re
 - [x] Mobile navigation, form inputs, calculator output, and 404 page work.
 - [x] `dist/sitemap-index.xml` and `dist/robots.txt` use the production URL.
 - [x] FTC disclosure, editorial policy, privacy, contact, and about pages are published.
+- [x] A crawler-compatible 1200×630 PNG Open Graph image is published with explicit metadata.
 - [ ] Analytics, if added, is privacy-conscious and documented.
