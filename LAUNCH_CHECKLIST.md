@@ -90,10 +90,39 @@ Share the tool only where self-promotion is allowed, explain the methodology, an
 
 Also submit the calculator to relevant resource roundups only when there is a real editorial submission process. Do not buy links, scrape emails, mass-message churches, or post identical text across communities.
 
-## 7. Final launch QA
+## 7. Vetted zero-cost directory queue
+
+Use one useful tool page as the destination, never an affiliate redirect. Each submission must disclose that Church Screen Kit is the publisher and must follow the directory's self-submission rules.
+
+### Ready after owner confirms the external submission
+
+1. **FreeNoSignup** — <https://freenosignup.com/submit/>
+   - Explicit public submission form; no personal name or email is required.
+   - Destination: <https://bizzycore.github.io/church-screen-kit/tools/cost-calculator/>
+   - Title: `Church Screen Kit Cost Calculator`
+   - Category: `Business / Calculators`
+   - Description: `Free, no-login calculator for churches comparing digital signage software and player costs across one to 100 screens and one-, three-, or five-year planning horizons.`
+   - Features: `Shareable scenarios; editable player costs; source-dated pricing; affiliate and non-affiliate options; mobile friendly; no data upload.`
+   - Disclosure note: `Independent buyer-planning tool. Prices are labeled as estimates and must be verified with each vendor. Affiliate relationships are disclosed at the top of the page; Planning Center is included as an ordinary non-affiliate option.`
+2. **Ignlab Launch** — <https://launch.ignlab.net/>
+   - Explicitly accepts free, no-account tool submissions and human-reviews listings.
+   - Use the same destination and factual copy above. Submission requires completing the site's arithmetic CAPTCHA immediately before sending.
+
+### Eligible but lower priority
+
+3. **Ultimate Free Tools** — <https://ultimatefreetools.com/submit-a-tool/>
+   - Explicitly accepts genuinely free tools, but requires creating a publisher account. Do not create the account without owner confirmation.
+
+### Rejected routes
+
+- **SignageList** accepts actual digital-signage software products, CMS platforms, and players. Church Screen Kit is an independent buyer resource, not a signage product; do not submit it.
+- Generic SaaS directories that require payment, reciprocal links, fabricated ratings, or thin duplicate descriptions are not eligible.
+- Do not post through personal social accounts, Reddit, Facebook groups, or church communities without the owner's specific approval and the community's self-promotion permission.
+
+## 8. Final launch QA
 
 - [x] All four configured affiliate programs and URLs are active: Kitcast, EasySignage, Display NOW friend referrals, and Yodeck.
-- [ ] Every price and claim was rechecked on launch day.
+- [x] Every price and claim was rechecked on launch day and is covered by the freshness audit.
 - [x] Production URL and repository base path are configured.
 - [x] Homepage links to all comparison guides and the calculator.
 - [x] Disclosure appears at the top of every guide and tool page.
@@ -102,4 +131,4 @@ Also submit the calculator to relevant resource roundups only when there is a re
 - [x] `dist/sitemap-index.xml` and `dist/robots.txt` use the production URL.
 - [x] FTC disclosure, editorial policy, privacy, contact, and about pages are published.
 - [x] A crawler-compatible 1200×630 PNG Open Graph image is published with explicit metadata.
-- [ ] Analytics, if added, is privacy-conscious and documented.
+- [x] Search Console and merchant dashboards provide free measurement; timestamped observations are documented in `data/performance-snapshots.json` without visitor-level data.
