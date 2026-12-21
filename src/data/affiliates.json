@@ -50,10 +50,10 @@
   "easysignage": {
     "slug": "easysignage",
     "merchant": "EasySignage",
-    "affiliateUrl": "https://example.com/affiliate/easysignage",
+    "affiliateUrl": "https://app.easysignage.com?via=chris-carpenter",
     "merchantUrl": "https://easysignage.com/",
-    "status": "placeholder",
-    "commissionNotes": "Affiliate program advertises 30% of gross revenue for the first year, a 60-day cookie, PayPal payouts after a 60-day hold, and a $2,000 per-customer cap.",
+    "status": "active",
+    "commissionNotes": "Active affiliate enrollment. Dashboard confirms 30% commission on referred customer payments within the first 12 months. Official program describes a 60-day tracking window and 60-day commission hold; program terms specify monthly PayPal payouts at $50 USD or more. Confirm any applicable per-customer limit with the program.",
     "applicationUrl": "https://easysignage.com/digital-signage-affiliate-program/",
     "pricing": {
       "entryMonthlyPerScreenUsd": 5.83,
