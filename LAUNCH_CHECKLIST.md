@@ -12,7 +12,8 @@ Apply with the finished site URL, explain that the audience is church administra
 2. **Display NOW Referral Partner Program** — <https://displaynow.io/blog/digital-signage-affiliate-program-recurring-commission>
    - Public terms reviewed December 21, 2026: 30% recurring while the customer stays subscribed, 60-day tracking, reviewed application. Hardware is not commissionable and Edge hardware affects first-year commissions.
 3. **EasySignage Affiliate Program** — <https://easysignage.com/digital-signage-affiliate-program/>
-   - Public terms reviewed December 21, 2026: 30% of gross revenue for the first year, 60-day cookie, PayPal payouts after a hold, and a $2,000 per-customer cap.
+   - **Active enrollment:** Rewardful link installed December 21, 2026.
+   - Dashboard/public terms verified December 21, 2026: 30% of customer payments during the first 12 months, 60-day cookie, PayPal payout after a 60-day hold. Launch baseline: 0 visitors, 0 leads, 0 conversions.
 4. **Yodeck Partner / Affiliate Program** — <https://www.yodeck.com/partners/>
    - Public pages describe recurring affiliate fees but do not publish the percentage. Yodeck says partners should be IT or digital-signage professionals serving organizations. Ask whether this editorial site qualifies before relying on it.
 
@@ -89,7 +90,7 @@ Also submit the calculator to relevant resource roundups only when there is a re
 
 ## 7. Final launch QA
 
-- [ ] All planned affiliate applications and URLs are approved. Kitcast is active; the other three remain pending.
+- [ ] All planned affiliate applications and URLs are approved. Kitcast and EasySignage are active; Display NOW and Yodeck remain pending.
 - [ ] Every price and claim was rechecked on launch day.
 - [x] Production URL and repository base path are configured.
 - [ ] Homepage links to all three guides and the calculator.
