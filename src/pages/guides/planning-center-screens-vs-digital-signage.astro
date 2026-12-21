@@ -1,0 +1,82 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import MerchantButton from '../../components/MerchantButton.astro';
+import affiliates from '../../data/affiliates.json';
+import { withBase } from '../../lib/paths';
+
+const screenCounts = [1, 3, 5];
+const alternatives = Object.values(affiliates).map((product) => ({
+  merchant: product.merchant,
+  costs: screenCounts.map((screens) => product.pricing.singleScreenFree && screens === 1
+    ? 0
+    : product.pricing.entryMonthlyPerScreenUsd * screens * 12),
+}));
+const planningCenter = { merchant: 'Planning Center Screens', costs: [0, 180, 180] };
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+---
+
+<GuideLayout title="Planning Center Screens vs. digital signage alternatives" description="Should a church wait for Planning Center Screens beta or use Yodeck, Kitcast, Display NOW, or EasySignage now? Compare access, devices, livestream limits, and 1/3/5-screen prices." kicker="New church signage decision">
+  <p><strong>Short answer:</strong> Planning Center Screens is unusually compelling for a church already using Church Center, Calendar, or Check-Ins—especially during its free beta. But it is not an immediate replacement for every signage system: admission is gradual, device support is narrower, and some common livestream sources do not work.</p>
+
+  <div class="rounded-2xl border border-sun/70 bg-[#fff8df] p-5">
+    <p class="m-0"><strong>Independent option:</strong> Planning Center is not an affiliate partner of Church Screen Kit. The alternatives on this page may use disclosed affiliate links. If the free beta is the best fit, that is the option we recommend testing first.</p>
+  </div>
+
+  <h2>What Planning Center Screens offers</h2>
+  <ul>
+    <li>Church Center announcements and Calendar events can update lobby and hallway TVs without rebuilding a separate slideshow.</li>
+    <li>Classroom screens can show scheduled lesson media and limited Check-Ins information.</li>
+    <li>Weekly and one-time schedules are managed centrally.</li>
+    <li>The beta is free through June 2027 for admitted churches. Afterward, one screen remains free; the published five-screen plan is $15 per month and the 12-screen plan is $32 per month.</li>
+  </ul>
+  <p>Screens is still a beta with gradual admission. Applying does not guarantee immediate access, and Planning Center says features may change before general release.</p>
+  <p><a href="https://www.planningcenter.com/screens" rel="noopener">Read the official Planning Center Screens page</a></p>
+
+  <h2>Choose Planning Center Screens when</h2>
+  <ul>
+    <li>Your announcements and events already live in Planning Center.</li>
+    <li>You can wait for beta admission and tolerate product changes.</li>
+    <li>Your players are Apple TV, Android TV, or devices with a supported web browser.</li>
+    <li>You need church-specific lobby, classroom, Check-Ins, and Calendar workflows more than broad signage integrations.</li>
+  </ul>
+
+  <h2>Choose a general signage platform when</h2>
+  <ul>
+    <li>You need to deploy now rather than wait for beta admission.</li>
+    <li>You need Fire TV, Chrome TV, or Roku support. Planning Center currently says those platforms are unsupported.</li>
+    <li>You need a YouTube or Facebook livestream. Screens requires an HLS stream and says those services do not provide a compatible direct HLS link.</li>
+    <li>Your signage content comes from several systems rather than Planning Center.</li>
+    <li>You need a mature feature set whose current limitations can be tested before a Sunday rollout.</li>
+  </ul>
+
+  <h2>Annual software estimate for one, three, and five screens</h2>
+  <p>Planning Center does not publish a three-screen tier, so the three-screen estimate uses its five-screen plan. Alternative estimates use the entry per-screen price snapshots in the Church Screen Kit calculator. Hardware, taxes, storage add-ons, nonprofit discounts, and billing differences are excluded.</p>
+  <div class="not-prose my-7 overflow-x-auto rounded-2xl border border-pine/20 bg-white shadow-sm">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <thead class="bg-mint text-pine"><tr><th class="px-4 py-3">Software</th>{screenCounts.map((count) => <th class="px-4 py-3">{count} screen{count === 1 ? '' : 's'} / year</th>)}</tr></thead>
+      <tbody class="divide-y divide-pine/10">
+        {[planningCenter, ...alternatives].map((row) => <tr><th class="px-4 py-3 font-bold">{row.merchant}</th>{row.costs.map((cost) => <td class="px-4 py-3">{cost === 0 ? 'Free-plan estimate' : dollars.format(cost)}</td>)}</tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p><a href={withBase('/tools/cost-calculator/?screens=5&years=3&hardware=yes&player=50')}>Model a five-screen, three-year scenario</a></p>
+
+  <h2>A practical decision sequence</h2>
+  <ol>
+    <li>If you already use Planning Center, apply to the beta and record whether admission is immediate or delayed.</li>
+    <li>Inventory every target TV and player. Unsupported Fire TV, Chrome TV, or Roku hardware can erase the apparent software savings.</li>
+    <li>Test a real Sunday schedule, a power restart, Wi-Fi loss, and a last-minute announcement change.</li>
+    <li>Keep the winner only if a volunteer can recover it without calling the one technical person in the building.</li>
+  </ol>
+
+  <h2>Alternatives available now</h2>
+  <p>These merchant links are provided for churches that need broader compatibility or immediate availability. An affiliate relationship does not make an alternative better than Planning Center's free beta.</p>
+  <div class="flex flex-wrap gap-3"><MerchantButton slug="yodeck" merchant="Yodeck" /><MerchantButton slug="kitcast" merchant="Kitcast" /><MerchantButton slug="display-now" merchant="Display NOW" /><MerchantButton slug="easysignage" merchant="EasySignage" /></div>
+
+  <h2>Sources and verification date</h2>
+  <ul>
+    <li><a href="https://www.planningcenter.com/blog/2026/12/introducing-planning-center-screens" rel="noopener">Planning Center's December 16, 2026 announcement</a></li>
+    <li><a href="https://www.planningcenter.com/screens" rel="noopener">Official Screens features, compatibility, FAQ, and pricing</a></li>
+  </ul>
+  <p>Sources and prices reviewed December 21, 2026. Beta access, pricing, compatibility, and product behavior can change.</p>
+</GuideLayout>
