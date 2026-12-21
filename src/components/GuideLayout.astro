@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Disclosure from './Disclosure.astro';
+import { withBase } from '../lib/paths';
 
 interface Props {
   title: string;
@@ -31,5 +32,25 @@ const schema = {
     <p class="mt-4 text-sm font-semibold text-moss">Pricing reviewed {updated}. Verify current pricing before purchase.</p>
     <div class="mt-10"><Disclosure /></div>
     <div class="prose-guide"><slot /></div>
+
+    <aside class="mt-14 border-t border-pine/20 pt-10" aria-labelledby="guide-next-step">
+      <p class="eyebrow">Turn research into a shortlist</p>
+      <h2 id="guide-next-step" class="mt-3 font-serif text-3xl font-semibold sm:text-4xl">Use the same requirements for every vendor.</h2>
+      <p class="mt-4 max-w-2xl leading-7 text-slate-600">Compare documented device support first, create a copyable requirements brief, then estimate software and player cost on the same screen count.</p>
+      <div class="mt-7 grid gap-4 sm:grid-cols-3">
+        <a href={withBase('/compare/')} class="rounded-2xl bg-pine p-5 font-bold text-white no-underline hover:bg-moss">
+          Compare software
+          <span class="mt-2 block text-sm font-normal text-white/75">Rank options by hardware fit and entry price.</span>
+        </a>
+        <a href={withBase('/tools/church-digital-signage-rfp-builder/')} class="rounded-2xl border border-pine/20 bg-white p-5 font-bold text-ink no-underline hover:border-pine">
+          Build an RFP brief
+          <span class="mt-2 block text-sm font-normal text-slate-600">Give every vendor the same requirements.</span>
+        </a>
+        <a href={withBase('/tools/cost-calculator/')} class="rounded-2xl border border-pine/20 bg-white p-5 font-bold text-ink no-underline hover:border-pine">
+          Estimate total cost
+          <span class="mt-2 block text-sm font-normal text-slate-600">Model one-, three-, or five-year totals.</span>
+        </a>
+      </div>
+    </aside>
   </article>
 </BaseLayout>
