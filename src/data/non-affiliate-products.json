@@ -1,0 +1,25 @@
+{
+  "planning-center": {
+    "slug": "planning-center",
+    "merchant": "Planning Center Screens",
+    "merchantUrl": "https://www.planningcenter.com/screens",
+    "status": "ordinary",
+    "relationshipNote": "Planning Center is not an affiliate partner. This ordinary link earns Church Screen Kit no commission.",
+    "pricing": {
+      "model": "screenTiers",
+      "monthlyTiers": [
+        { "maxScreens": 1, "monthlyUsd": 0 },
+        { "maxScreens": 5, "monthlyUsd": 15 },
+        { "maxScreens": 12, "monthlyUsd": 32 },
+        { "maxScreens": 25, "monthlyUsd": 69 },
+        { "maxScreens": 45, "monthlyUsd": 115 },
+        { "maxScreens": 70, "monthlyUsd": 179 },
+        { "maxScreens": 100, "monthlyUsd": 239 }
+      ],
+      "billingNote": "Published post-beta tiers: one screen free; 5 screens $15/month; 12 screens $32; 25 screens $69; 45 screens $115; 70 screens $179; 100 screens $239. Beta churches are not charged until July 2027."
+    },
+    "sourceUrl": "https://www.planningcenter.com/screens",
+    "lastVerified": "2026-12-21",
+    "verifyBeforePublish": true
+  }
+}

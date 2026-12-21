@@ -1,5 +1,6 @@
 import affiliates from '../src/data/affiliates.json' with { type: 'json' };
 import deviceSupport from '../src/data/device-support.json' with { type: 'json' };
+import nonAffiliateProducts from '../src/data/non-affiliate-products.json' with { type: 'json' };
 
 const maxAgeDays = Number(process.env.MAX_CONTENT_AGE_DAYS || 45);
 const now = new Date();
@@ -19,6 +20,9 @@ function checkRecord(label, lastVerified, kind) {
 
 for (const item of Object.values(affiliates)) {
   checkRecord(item.merchant, item.lastVerified, 'affiliate');
+}
+for (const item of Object.values(nonAffiliateProducts)) {
+  checkRecord(item.merchant, item.lastVerified, 'ordinary-link product');
 }
 checkRecord('device compatibility matrix', deviceSupport.lastVerified, 'hardware');
 

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import affiliates from '../../data/affiliates.json';
 import deviceData from '../../data/device-support.json';
+import nonAffiliateProducts from '../../data/non-affiliate-products.json';
 import { withBase } from '../../lib/paths';
 
 const fit: Record<string, { label: string; caution: string }> = {
@@ -44,19 +45,24 @@ const affiliateProducts = Object.values(affiliates).map((item) => {
   };
 });
 const planningCenterSource = deviceData.products.find((product) => product.slug === 'planning-center');
+const planningCenter = nonAffiliateProducts['planning-center'];
+const planningCenterAnnual = Object.fromEntries([1, 3, 5, 10].map((screens) => {
+  const tier = planningCenter.pricing.monthlyTiers.find((item) => screens <= item.maxScreens);
+  return [screens, (tier?.monthlyUsd || 0) * 12];
+}));
 const products = [
   ...affiliateProducts,
   {
     slug: 'planning-center',
-    merchant: 'Planning Center Screens',
+    merchant: planningCenter.merchant,
     monthly: 0,
     singleFree: true,
-    billingNote: 'One screen is free. This estimate uses the $15/month five-screen tier for 3–5 screens and the $32/month 12-screen tier for 10 screens.',
+    billingNote: planningCenter.pricing.billingNote,
     support: planningCenterSource?.support || {},
     fit: fit['planning-center'],
     affiliate: false,
-    url: 'https://www.planningcenter.com/screens',
-    annualByScreens: { 1: 0, 3: 180, 5: 180, 10: 384 },
+    url: planningCenter.merchantUrl,
+    annualByScreens: planningCenterAnnual,
   },
 ];
 
