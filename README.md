@@ -22,3 +22,5 @@ The deployable static site is written to `dist/`.
 ## Affiliate configuration
 
 Four tracked programs are active as of December 21, 2026. Current terms, pricing, tracking links, and payout onboarding must be reverified before later changes. Follow `LAUNCH_CHECKLIST.md`; never self-refer or claim a conversion that is not shown in the merchant dashboard.
+
+Authorized traffic and affiliate-dashboard observations are stored as timestamped evidence in `data/performance-snapshots.json`. Run `npm run report:performance` for the latest actual metrics. A `null` value means the metric was unavailable; it must never be treated as zero. The full audit rejects malformed or older-than-seven-days performance evidence.

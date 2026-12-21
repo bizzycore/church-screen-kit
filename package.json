@@ -10,8 +10,10 @@
     "check": "astro check",
     "audit:links": "node scripts/check-affiliate-links.mjs",
     "audit:freshness": "node scripts/check-content-freshness.mjs",
+    "audit:performance": "node scripts/report-performance.mjs",
+    "report:performance": "node scripts/report-performance.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
-    "audit": "npm run check && npm run audit:links && npm run audit:freshness && npm run build"
+    "audit": "npm run check && npm run audit:links && npm run audit:freshness && npm run audit:performance && npm run build"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
