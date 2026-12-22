@@ -1,0 +1,41 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import MerchantButton from '../../components/MerchantButton.astro';
+import { withBase } from '../../lib/paths';
+---
+
+<GuideLayout
+  title="How to show church announcements on two TVs"
+  description="Decide whether a church needs one HDMI splitter or two managed digital-signage screens. Compare placement, playlists, restart behavior, and three-year costs."
+  kicker="Adding a second screen"
+>
+  <p><strong>Use one source and an HDMI splitter when nearby TVs should always show the same slides.</strong> Use a managed playback device or supported app at each TV when the rooms need different content, separate schedules, or a shared playlist without a practical cable route.</p>
+
+  <h2>Pick a setup based on where people see the screens</h2>
+  <table>
+    <thead><tr><th>What you need</th><th>Start here</th><th>What to budget</th></tr></thead>
+    <tbody>
+      <tr><td>Two lobby TVs, identical slides</td><td>One player with a powered HDMI splitter and a cable to each TV</td><td>One playback source, a splitter, and cables. Confirm the software license terms for this layout.</td></tr>
+      <tr><td>Lobby welcomes and kids check-in directions</td><td>Two separately managed playback endpoints with different playlists</td><td>Two supported apps or devices and any required per-screen licenses</td></tr>
+      <tr><td>Same announcements in separate rooms</td><td>One shared playlist assigned to two managed endpoints</td><td>Two playback endpoints, network access, and any required licenses</td></tr>
+      <tr><td>A live service feed in the second room</td><td>Test the existing AV video feed and audio separately from signage</td><td>Video distribution and support suited to the venue’s acceptable delay</td></tr>
+    </tbody>
+  </table>
+  <p>Yodeck’s <a href="https://www.yodeck.com/docs/user-manual/what-are-the-requirements-for-using-yodeck/">setup documentation</a> covers shared HDMI output for co-located televisions and separate player licensing for different locations. EasySignage explains how its <a href="https://easysignage.com/how-to/playlists/how-to-sync-content-across-digital-signage-screens/">playlist synchronization</a> differs on local and separate networks. A shared playlist can be enough when the TVs are out of sight of each other. If both are visible at once, test whether they need to advance together.</p>
+
+  <h2>Test with the equipment you have before placing an order</h2>
+  <ol>
+    <li>Write down the audience, orientation, and playlist for each location. Two TVs showing different messages need independent playback.</li>
+    <li>For a mirrored setup, set the player to an output both screens support. Test both at once, then turn each TV off and back on separately. If one restarts into the wrong input or blanks the other, solve that before relying on the setup.</li>
+    <li>For two managed displays, publish one dated test slide to both. Then replace it on just one screen, restart both devices, and confirm each comes back to its assigned playlist.</li>
+    <li>Have a backup volunteer repeat the update on the device they actually use. Record the input, playlist names, and recovery steps.</li>
+  </ol>
+
+  <h2>Compare the cost of two managed screens</h2>
+  <p>Run the <a href={withBase('/tools/cost-calculator/?screens=2&years=3')}>two-screen, three-year estimate</a>. Add your actual device costs and compare the result with the splitter and cable quote. If reusing a TV app or streaming stick, <a href={withBase('/tools/device-compatibility-picker/')}>check its model and platform support</a> before subscribing.</p>
+  <div class="flex flex-wrap gap-3">
+    <MerchantButton slug="yodeck" merchant="Yodeck" label="Check current Yodeck plans" />
+    <MerchantButton slug="easysignage" merchant="EasySignage" label="Check current EasySignage plans" />
+  </div>
+  <p>Still setting up the first TV? Start with the <a href={withBase('/guides/church-lobby-tv-setup-checklist/')}>one-screen checklist</a>.</p>
+</GuideLayout>
