@@ -1,0 +1,91 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import MerchantButton from '../../components/MerchantButton.astro';
+import { withBase } from '../../lib/paths';
+---
+
+<GuideLayout
+  title="Church lobby TV setup checklist: run a one-screen pilot"
+  description="Plan and test one church lobby announcement screen before buying a larger digital signage system, with a practical inventory, content, network, and Sunday-morning checklist."
+  kicker="One-screen pilot guide"
+>
+  <p><strong>Start with one screen for four Sundays.</strong> A short pilot will tell you more than a feature demo: whether people can read the content, volunteers can update it, the player recovers after a power or network interruption, and the church actually keeps announcements current.</p>
+
+  <h2>1. Write down the job before choosing software</h2>
+  <p>Choose one primary job for the lobby TV. A screen that tries to welcome guests, reproduce the bulletin, show a livestream, provide wayfinding, and advertise every ministry at once will be difficult to read and difficult to maintain.</p>
+  <ul>
+    <li><strong>Audience:</strong> first-time guests, regular attendees, parents at check-in, or weekday visitors.</li>
+    <li><strong>Location:</strong> entrance, welcome desk, kids check-in, cafe, or hallway.</li>
+    <li><strong>Primary action:</strong> find a room, scan one QR code, learn the next service time, or remember one upcoming event.</li>
+    <li><strong>Owner:</strong> the person who approves changes and the backup who can fix the screen before a service.</li>
+  </ul>
+  <p>Keep sanctuary presentation, lyrics, and confidence monitors out of this pilot. They have different timing, reliability, and licensing requirements than a lobby announcement loop.</p>
+
+  <h2>2. Inventory what the church already owns</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Record before the pilot</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>TV or display</td><td>Brand, model, resolution, orientation, HDMI inputs, and power behavior</td><td>Determines whether an external player is needed and whether the screen returns after power loss</td></tr>
+      <tr><td>Player</td><td>Exact Fire TV, Apple TV, Android, Raspberry Pi, Windows, or commercial-display model</td><td>“Supports Fire TV” does not mean every generation or operating-system version behaves the same</td></tr>
+      <tr><td>Network</td><td>Wi-Fi name, signal at the screen, guest-network limits, and whether Ethernet is available</td><td>Pairing and content downloads can fail even when ordinary web browsing works</td></tr>
+      <tr><td>Mount and power</td><td>Outlet location, cable path, ventilation, remote-control storage, and safe physical access</td><td>A technically compatible setup can still be difficult or unsafe to support</td></tr>
+    </tbody>
+  </table>
+  <p><a href={withBase('/tools/device-compatibility-picker/')}>Check which compared platforms explicitly list your existing player.</a> Treat the result as a shortlist, then confirm the exact model and content type with the vendor.</p>
+
+  <h2>3. Build the smallest useful content loop</h2>
+  <p>Use four to six slides for the first Sunday. Each slide should have one headline, one short supporting line, and at most one next step. Test it from the farthest normal viewing position—not from the laptop used to design it.</p>
+  <ol>
+    <li>A simple welcome and service time.</li>
+    <li>Kids check-in or room guidance if the screen is near that decision point.</li>
+    <li>One event with a date that can be understood in a few seconds.</li>
+    <li>One next step, such as a welcome desk or clearly labeled QR code.</li>
+    <li>An evergreen slide that can remain when dated announcements expire.</li>
+  </ol>
+  <p>Do not put private prayer, health, family, giving, or counseling information on a public lobby screen. Establish who can publish, who approves sensitive announcements, and when dated slides automatically stop.</p>
+
+  <h2>4. Choose a pilot path, not a permanent contract</h2>
+  <p>For one screen, first test a free single-screen plan or hardware already on hand. Yodeck and EasySignage advertised one-screen free options when this guide was reviewed. Free-plan limits, device support, storage, and commercial terms can change, so verify them before relying on the screen.</p>
+  <div class="flex flex-wrap gap-3"><MerchantButton slug="yodeck" merchant="Yodeck" label="Check Yodeck's current free option" /><MerchantButton slug="easysignage" merchant="EasySignage" label="Check EasySignage's current free option" /></div>
+  <p>If neither product fits, use the <a href={withBase('/guides/free-church-digital-signage-options/')}>independent free-options comparison</a>. It includes non-affiliate and self-hosted routes as well as affiliate relationships.</p>
+
+  <h2>5. Run the failure test before Sunday</h2>
+  <p>A playlist working once is not a completed pilot. Test the failure modes while someone has time to recover:</p>
+  <ol>
+    <li>Start the screen from fully powered off and record how long the intended content takes to appear.</li>
+    <li>Disconnect the network after the playlist has loaded and check what continues playing.</li>
+    <li>Restore the network and confirm the player reconnects without an administrator standing beside it.</li>
+    <li>Replace one dated slide from the device a volunteer will actually use.</li>
+    <li>Confirm the change reaches the screen, the old slide disappears, and the schedule uses the correct time zone.</li>
+    <li>Leave the system running for the same hours it will operate on Sunday.</li>
+  </ol>
+
+  <h2>6. Use a Sunday-morning acceptance checklist</h2>
+  <ul>
+    <li>The TV powers on to the correct input without navigating a consumer home screen.</li>
+    <li>The player resumes the intended playlist after power is restored.</li>
+    <li>Every slide is readable from the normal walking path and viewing angle.</li>
+    <li>No expired event, draft announcement, private detail, or broken QR code is visible.</li>
+    <li>The backup volunteer can identify the player, software account owner, and first recovery step.</li>
+    <li>The screen does not interfere with check-in traffic, accessibility, fire exits, or safe cable routing.</li>
+  </ul>
+
+  <h2>7. Decide after four Sundays</h2>
+  <p>Keep the pilot if the content stayed current, the screen recovered reliably, and the update process took less effort than the communication problem it solved. Expand only when another location has a distinct purpose and a named content owner.</p>
+  <p>Before adding screens, estimate the recurring license cost, player hardware, adapters, spare units, and staff time. A low per-screen price can still become the wrong purchase when each building needs different content or volunteers cannot support the player.</p>
+  <p><a href={withBase('/tools/cost-calculator/?screens=1&years=3&hardware=yes&player=50')}>Start with a one-screen, three-year cost scenario.</a> If the pilot passes, change the screen count to model the planned network.</p>
+
+  <h2>Copy this pilot record</h2>
+  <ul>
+    <li>Screen location and primary audience:</li>
+    <li>One job the screen must do:</li>
+    <li>TV and player model:</li>
+    <li>Network connection:</li>
+    <li>Content owner and backup:</li>
+    <li>Pilot start and review dates:</li>
+    <li>Power-recovery result:</li>
+    <li>Offline-playback result:</li>
+    <li>Average weekly update time:</li>
+    <li>Decision: stop, adjust, keep one screen, or expand:</li>
+  </ul>
+</GuideLayout>
