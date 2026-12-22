@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import LobbyPlanPilot from '../../components/LobbyPlanPilot.astro';
+import { withBase } from '../../lib/paths';
+
+const title = 'Free church announcement slide maker';
+const description = 'Create a readable 1920 × 1080 church lobby TV slide for service times, welcome messages, and events. Edit it in your browser and download a PNG.';
+---
+
+<BaseLayout title={`${title} | Church Screen Kit`} description={description}>
+  <section class="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+    <h1 class="max-w-4xl font-serif text-4xl font-semibold leading-tight sm:text-6xl">{title}</h1>
+    <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600">{description} Your text stays in this tab.</p>
+    <div class="my-8"><Disclosure /></div>
+
+    <div class="grid items-start gap-6 lg:grid-cols-[1fr_2fr]">
+      <form id="slide-controls" class="grid gap-4 rounded-2xl border border-pine/20 bg-white p-5">
+        <label class="grid gap-1 font-semibold">Example
+          <select name="example" class="rounded-lg border border-pine/30 p-2">
+            <option value="welcome">Welcome</option>
+            <option value="service">Service times</option>
+            <option value="event">Upcoming event</option>
+          </select>
+        </label>
+        <label class="grid gap-1 font-semibold">Headline
+          <input name="headline" maxlength="55" value="Welcome!" class="rounded-lg border border-pine/30 p-2" />
+        </label>
+        <label class="grid gap-1 font-semibold">Supporting line
+          <input name="detail" maxlength="85" value="We’re glad you’re here." class="rounded-lg border border-pine/30 p-2" />
+        </label>
+        <label class="grid gap-1 font-semibold">Church name or next step
+          <input name="footer" maxlength="60" value="First time? Stop by the welcome desk." class="rounded-lg border border-pine/30 p-2" />
+        </label>
+        <label class="grid gap-1 font-semibold">Color theme
+          <select name="theme" class="rounded-lg border border-pine/30 p-2">
+            <option value="pine">Forest green</option>
+            <option value="navy">Midnight blue</option>
+            <option value="cream">Light cream</option>
+          </select>
+        </label>
+        <button id="slide-download" type="button" disabled class="rounded-full bg-pine px-5 py-3 font-bold text-white hover:bg-ink disabled:opacity-50">
+          Download PNG
+        </button>
+        <p id="slide-status" role="status" class="text-sm text-slate-600"></p>
+      </form>
+
+      <figure class="overflow-hidden rounded-2xl border border-pine/20 bg-white">
+        <canvas id="slide-preview" width="1920" height="1080" class="block h-auto w-full" role="img" aria-label="Announcement slide preview"></canvas>
+        <figcaption class="px-4 py-3 text-sm text-slate-600">Preview scales to fit this page. The PNG is always 1920 × 1080.</figcaption>
+      </figure>
+    </div>
+    <noscript><p class="mt-4">Enable JavaScript to edit and download a slide.</p></noscript>
+
+    <section class="mt-10 max-w-3xl">
+      <h2 class="font-serif text-2xl font-bold">Put the slide on your lobby TV</h2>
+      <p class="mt-3 leading-7 text-slate-700">Upload the PNG to your signage playlist, or copy it to a USB drive if your TV can loop images. Check readability from where people walk by. Use one message per slide and remove event slides once the date passes.</p>
+      <p class="mt-3"><a class="font-bold text-pine underline" href={withBase('/guides/church-lobby-tv-setup-checklist/')}>Use the free lobby TV setup checklist</a> to test startup, playback, and volunteer handoff.</p>
+    </section>
+    <LobbyPlanPilot />
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#slide-controls')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('#slide-preview')!;
+  const download = document.querySelector<HTMLButtonElement>('#slide-download')!;
+  const status = document.querySelector<HTMLParagraphElement>('#slide-status')!;
+  const headline = form.elements.namedItem('headline') as HTMLInputElement;
+  const detail = form.elements.namedItem('detail') as HTMLInputElement;
+  const footer = form.elements.namedItem('footer') as HTMLInputElement;
+  const example = form.elements.namedItem('example') as HTMLSelectElement;
+  const theme = form.elements.namedItem('theme') as HTMLSelectElement;
+  const context = canvas.getContext('2d');
+
+  const examples: Record<string, [string, string, string]> = {
+    welcome: ['Welcome!', 'We’re glad you’re here.', 'First time? Stop by the welcome desk.'],
+    service: ['Sunday services', '9:00 a.m. and 11:00 a.m.', 'Kids check-in opens 15 minutes before each service.'],
+    event: ['Community dinner', 'Friday at 6:00 p.m. in the fellowship hall', 'Ask at the welcome desk for details.'],
+  };
+  const palettes: Record<string, [string, string, string]> = {
+    pine: ['#102e27', '#ffffff', '#b5edda'],
+    navy: ['#14263c', '#ffffff', '#f9cf74'],
+    cream: ['#f6efe2', '#201b17', '#70412e'],
+  };
+
+  if (context) {
+    const ctx = context;
+    ctx.textBaseline = 'middle';
+
+    function line(value: string, y: number, size: number, weight: number) {
+      ctx.font = `${weight} ${size}px system-ui, sans-serif`;
+      const width = ctx.measureText(value).width;
+      if (width > 1600) {
+        ctx.font = `${weight} ${Math.floor(size * 1600 / width)}px system-ui, sans-serif`;
+      }
+      ctx.fillText(value, 160, y);
+    }
+
+    function render() {
+      const [background, foreground, accent] = palettes[theme.value] ?? palettes.pine;
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = accent;
+      ctx.fillRect(160, 215, 200, 12);
+      ctx.fillStyle = foreground;
+      line(headline.value.trim(), 370, 140, 750);
+      line(detail.value.trim(), 555, 72, 500);
+      ctx.fillStyle = accent;
+      line(footer.value.trim(), 835, 48, 650);
+      canvas.setAttribute('aria-label', [headline.value, detail.value, footer.value].filter(Boolean).join('. ') || 'Blank announcement slide');
+    }
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', render);
+    example.addEventListener('change', () => {
+      [headline.value, detail.value, footer.value] = examples[example.value] ?? examples.welcome;
+      render();
+    });
+    download.addEventListener('click', () => {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          status.textContent = 'The browser could not create the PNG. Try downloading again.';
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'church-announcement.png';
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = 'PNG download started.';
+      }, 'image/png');
+    });
+    render();
+    download.disabled = false;
+  } else {
+    status.textContent = 'This browser cannot preview or export slides.';
+  }
+</script>
