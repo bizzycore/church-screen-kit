@@ -1,0 +1,35 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import LobbyPlanPilot from '../../components/LobbyPlanPilot.astro';
+import { withBase } from '../../lib/paths';
+---
+
+<GuideLayout
+  title="Set up church lobby announcements before the next service"
+  description="A short setup plan for a volunteer with one TV and a near-term deadline. Make three slides, test playback and leave a backup anyone can start."
+  kicker="For this week’s service"
+>
+  <p><strong>For the next service, get one reliable loop running on the TV you have.</strong> Plan on a welcome, the next service time, and one useful direction. If there’s already a stable way to play slides, use it for this service and evaluate any upgrade afterward.</p>
+  <LobbyPlanPilot source="before Sunday setup guide" />
+
+  <h2>Choose the shortest reliable playback path</h2>
+  <table>
+    <thead><tr><th>What is on hand</th><th>What to do</th><th>What the backup needs</th></tr></thead>
+    <tbody>
+      <tr><td>A working signage player</td><td>Add the three slides to the existing lobby playlist and remove expired slides.</td><td>Playlist name, the person who can edit it, and the TV input.</td></tr>
+      <tr><td>A TV that repeats images from USB</td><td>Put only the final slides on a spare compatible drive. Verify the last slide returns to the first.</td><td>The drive location and the remote buttons that open Media and start repeat playback.</td></tr>
+      <tr><td>A spare laptop and HDMI cable</td><td>Run a local slideshow in full-screen repeat. Keep the laptop powered and leave it in a staff-only location.</td><td>The saved file, playback instructions and the correct input.</td></tr>
+    </tbody>
+  </table>
+  <p>Use the <a href={withBase('/tools/church-announcement-slide-maker/')}>free slide maker</a> to export 1080p test images. Follow the <a href={withBase('/guides/church-lobby-tv-usb-slideshow/')}>USB slideshow walkthrough</a> if the TV’s input, formats or file order are uncertain.</p>
+
+  <h2>Leave a five-line handoff</h2>
+  <ol>
+    <li>Turn on the lobby TV and select this input.</li>
+    <li>Open this playlist or slideshow file and start repeat playback.</li>
+    <li>From the main walkway, confirm you can read the next service time.</li>
+    <li>If the loop fails, follow the restart note and use the printed welcome sign until someone can help.</li>
+    <li>After the service, remove expired slides and follow the screen shutdown routine.</li>
+  </ol>
+  <p>Ask the backup volunteer to run the handoff without watching you do it first. If plugging in a USB drive or reaching the remote is the part that repeatedly fails, use the <a href={withBase('/tools/device-compatibility-picker/')}>device picker</a> to assess remote updates. If the internet is the problem, run the <a href={withBase('/guides/offline-church-lobby-tv/')}>offline playback drill</a> before spending.</p>
+</GuideLayout>

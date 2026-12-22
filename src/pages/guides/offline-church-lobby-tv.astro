@@ -1,0 +1,45 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import LobbyPlanPilot from '../../components/LobbyPlanPilot.astro';
+import MerchantButton from '../../components/MerchantButton.astro';
+import { withBase } from '../../lib/paths';
+---
+
+<GuideLayout
+  title="Church lobby TV without reliable Wi-Fi"
+  description="Choose between USB playback and a signage player that caches slides. Test an internet outage, offline restart, and remote updates before you buy."
+  kicker="Offline signage buying guide"
+>
+  <p><strong>If the TV has no internet connection, start with local files.</strong> If updates must happen from home and the lobby only loses Wi-Fi occasionally, test a player that downloads its playlist. Verify what it shows after an offline restart and what it cannot update until the connection returns.</p>
+  <LobbyPlanPilot source="offline lobby TV guide" />
+
+  <h2>Pick the setup that fits the outage</h2>
+  <table>
+    <thead><tr><th>Lobby situation</th><th>Try first</th><th>Before spending</th></tr></thead>
+    <tbody>
+      <tr><td>No network at the screen</td><td>Local USB playback if the exact TV supports continuous repeat</td><td>Confirm someone can reach the port, change the files and restart the loop with the remote.</td></tr>
+      <tr><td>Short outages during services</td><td>A supported player with local caching</td><td>Publish a test playlist while online, then test offline playback and restart independently.</td></tr>
+      <tr><td>Live video, current web pages or data</td><td>A static fallback alongside the live item</td><td>Check that visitors get useful directions without a blank page or a misleading stale feed.</td></tr>
+    </tbody>
+  </table>
+  <p><a href={withBase('/guides/church-lobby-tv-usb-slideshow/')}>Run the USB playback test</a> if you want to start with the existing TV. A permanent offline location usually needs an on-site update routine even if you add a local player.</p>
+
+  <h2>Compare the vendor’s offline promise</h2>
+  <ul>
+    <li><strong>Yodeck.</strong> Its <a href="https://www.yodeck.com/docs/user-manual/does-yodeck-work-offline/">offline documentation</a> says locally stored playback eventually stops after roughly 30–40 days without a connection. Check the specific player and test which items still run before relying on it at a remote campus.</li>
+    <li><strong>EasySignage.</strong> Its <a href="https://easysignage.com/help/screens/how-offline-digital-signage-works/">offline documentation</a> describes playing the last published cached content until the connection returns. Verify behavior on your exact device, particularly for live content and schedules.</li>
+  </ul>
+  <div class="flex flex-wrap gap-3">
+    <MerchantButton slug="yodeck" merchant="Yodeck" label="Check Yodeck’s current plans" />
+    <MerchantButton slug="easysignage" merchant="EasySignage" label="Check EasySignage’s current plans" />
+  </div>
+
+  <h2>Run a 15-minute outage drill</h2>
+  <ol>
+    <li>On the connected screen, publish a welcome image, an event video and a static fallback slide. Wait until you see the intended playlist.</li>
+    <li>Disconnect only the test player from the network. Let each slide finish and watch what happens where live content would appear.</li>
+    <li>Restart only the test display and player while offline. Record what appears after two minutes and what the volunteer had to press.</li>
+    <li>While the player is offline, publish an updated event time. Reconnect the player and confirm the updated slide replaces the previous one.</li>
+  </ol>
+  <p>Before buying a player for every room, use the <a href={withBase('/tools/device-compatibility-picker/')}>device picker</a> and <a href={withBase('/tools/cost-calculator/?screens=2&years=3')}>two-screen cost estimate</a> to check reuse and licensing costs.</p>
+</GuideLayout>
