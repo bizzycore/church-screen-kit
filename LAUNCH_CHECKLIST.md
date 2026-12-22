@@ -94,9 +94,10 @@ Also submit the calculator to relevant resource roundups only when there is a re
 
 Use one useful tool page as the destination, never an affiliate redirect. Each submission must disclose that Church Screen Kit is the publisher and must follow the directory's self-submission rules.
 
-### Ready after owner confirms the external submission
+### Submitted and awaiting editorial review
 
 1. **FreeNoSignup** — <https://freenosignup.com/submit/>
+   - Submitted December 21, 2026. The form confirmed: `Your response has been recorded.` Editorial review remains pending; the directory states a typical three-to-five-business-day review window.
    - Explicit public submission form; no personal name or email is required.
    - Destination: <https://bizzycore.github.io/church-screen-kit/tools/cost-calculator/>
    - Title: `Church Screen Kit Cost Calculator`
@@ -105,6 +106,7 @@ Use one useful tool page as the destination, never an affiliate redirect. Each s
    - Features: `Shareable scenarios; editable player costs; source-dated pricing; affiliate and non-affiliate options; mobile friendly; no data upload.`
    - Disclosure note: `Independent buyer-planning tool. Prices are labeled as estimates and must be verified with each vendor. Affiliate relationships are disclosed at the top of the page; Planning Center is included as an ordinary non-affiliate option.`
 2. **Ignlab Launch** — <https://launch.ignlab.net/>
+   - Submitted December 21, 2026. The site confirmed the tool is in its review queue. The private edit/recovery link is stored only in the local BizzyCore controller runtime, not in this public repository.
    - Explicitly accepts free, no-account tool submissions and human-reviews listings.
    - Use the same destination and factual copy above. Submission requires completing the site's arithmetic CAPTCHA immediately before sending.
 
