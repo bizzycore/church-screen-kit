@@ -1,0 +1,32 @@
+---
+const closesAt = '2026-12-24T05:00:00Z';
+const subject = 'Church lobby TV plan inquiry';
+const intake = [
+  'Church name:',
+  'TV and media player model, if known:',
+  'What the screen should show:',
+  'Target date:',
+].join('\n');
+const contact = `mailto:bizzycore@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(intake)}`;
+---
+
+<section
+  hidden
+  data-lobby-plan-closes={closesAt}
+  class="my-8 rounded-2xl border border-pine/20 bg-mint/50 p-5 sm:p-7"
+  aria-label="Limited-time church lobby TV plan"
+>
+  <p class="m-0 text-sm font-bold text-pine">Requests close December 23, 2026 at 11:59 p.m. Eastern</p>
+  <p class="mt-2 text-xl font-bold text-ink">Get a written plan for one lobby TV for $99</p>
+  <p class="mt-2 text-sm leading-6 text-slate-700">Tell us what you already own and what the screen needs to show. BizzyCore will outline a compatible setup, estimate software and hardware costs, and give your volunteers a setup and recovery checklist. The fee covers the written plan. Hardware and software are separate, and we confirm scope and timing by email before billing.</p>
+  <a href={contact} class="mt-3 inline-flex rounded-full bg-pine px-4 py-2 text-sm font-bold text-white no-underline hover:bg-ink">Ask about the $99 plan</a>
+</section>
+
+<script>
+  for (const offer of document.querySelectorAll<HTMLElement>('[data-lobby-plan-closes]')) {
+    const deadline = Date.parse(offer.dataset.lobbyPlanCloses ?? '');
+    if (!Number.isFinite(deadline) || Date.now() >= deadline) continue;
+    offer.hidden = false;
+    window.setTimeout(() => { offer.hidden = true; }, deadline - Date.now());
+  }
+</script>

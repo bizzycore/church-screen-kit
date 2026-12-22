@@ -1,6 +1,7 @@
 ---
 import GuideLayout from '../../components/GuideLayout.astro';
 import MerchantButton from '../../components/MerchantButton.astro';
+import LobbyPlanPilot from '../../components/LobbyPlanPilot.astro';
 import { withBase } from '../../lib/paths';
 ---
 
@@ -74,6 +75,8 @@ import { withBase } from '../../lib/paths';
   <p>Keep the pilot if the content stayed current, the screen recovered reliably, and the update process took less effort than the communication problem it solved. Expand only when another location has a distinct purpose and a named content owner.</p>
   <p>Before adding screens, estimate the recurring license cost, player hardware, adapters, spare units, and staff time. A low per-screen price can still become the wrong purchase when each building needs different content or volunteers cannot support the player.</p>
   <p><a href={withBase('/tools/cost-calculator/?screens=1&years=3&hardware=yes&player=50')}>Start with a one-screen, three-year cost scenario.</a> If the pilot passes, change the screen count to model the planned network.</p>
+
+  <LobbyPlanPilot />
 
   <h2>Copy this pilot record</h2>
   <ul>
