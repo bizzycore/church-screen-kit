@@ -1,0 +1,38 @@
+---
+import GuideLayout from '../../components/GuideLayout.astro';
+import LobbyPlanPilot from '../../components/LobbyPlanPilot.astro';
+import { withBase } from '../../lib/paths';
+---
+
+<GuideLayout
+  title="How to loop church announcements on a lobby TV with USB"
+  description="Use a spare USB drive to test an announcement slideshow on your church’s exact TV model. Check playback order and restart behavior before buying a media player."
+  kicker="One TV, no subscription"
+>
+  <p><strong>Try the TV and USB drive you already have before buying a player.</strong> USB can work well for one screen when a volunteer updates it in person. The deciding test is whether a backup volunteer can start the loop on Sunday with only the remote and a short note.</p>
+
+  <h2>Make a three-slide test</h2>
+  <ol>
+    <li>Look up the exact TV model in its on-screen settings or on the label. In its manual, check the USB media player’s supported image formats, drive format, playback modes, and repeat settings. Some USB ports are for service or power only.</li>
+    <li>Make a welcome slide, a service-times slide, and one dated event slide in the <a href={withBase('/tools/church-announcement-slide-maker/')}>free announcement slide maker</a>. It downloads a 1920 × 1080 PNG. If the TV only supports JPEG, convert the test images to JPEG on your computer.</li>
+    <li>Use a spare compatible drive and copy only the three test files to it. Start with filenames such as <code>01-welcome.png</code>, <code>02-services.png</code>, and <code>03-event.png</code>. Some TVs sort by date or copy order. Check the actual playback sequence.</li>
+    <li>Plug in the drive, open the TV’s USB or Media menu, and start the slideshow. Look for a repeat-all setting and watch the third slide return to the first. Check every slide from the normal walking path.</li>
+  </ol>
+
+  <h2>Test what Sunday morning will look like</h2>
+  <table>
+    <thead><tr><th>If you see this</th><th>Try this before spending</th><th>When to consider a player</th></tr></thead>
+    <tbody>
+      <tr><td>The TV never finds the drive</td><td>Confirm the port supports media and compare the drive type and file system with the manual. Test with a spare drive that meets those requirements.</td><td>The TV lacks USB media playback or you can’t reach the port during a normal update.</td></tr>
+      <tr><td>Files appear out of order or the loop stops</td><td>Check sort and repeat settings. Try a single short video containing all three slides if the manual lists a supported video format. Watch the repeat point for a pause or filename overlay.</td><td>You need a continuous loop or volunteer-proof playback that the built-in player can’t deliver.</td></tr>
+      <tr><td>The TV starts on the wrong input</td><td>Test power-on from standby and after a planned restart. Write down the exact remote buttons your backup should press.</td><td>Someone can’t reliably start the loop each time, and a replacement player and display combination can meet your startup requirements.</td></tr>
+      <tr><td>Last week’s event is still up</td><td>Name one person to replace the files and one backup to check the screen before service. Keep an undated welcome slide ready.</td><td>Multiple people need to update screens remotely or remove announcements on a schedule.</td></tr>
+    </tbody>
+  </table>
+  <p>For a real-world handoff example, see the USB startup instructions on page 3 of the <a href="https://www.goodsoillutheran.org/wp-content/uploads/2024/02/Usher-and-Greeter-Guide-Updated-2.2.24.pdf#page=3">Good Soil Lutheran usher and greeter guide</a>. Its buttons and file order are specific to its setup.</p>
+
+  <h2>Price the upgrade only when you know what failed</h2>
+  <p>If someone can swap the drive and a backup can restart the screen, keep using USB. For scheduled or remote updates, start with the <a href={withBase('/tools/device-compatibility-picker/')}>device compatibility picker</a> if the church already owns a streaming device. Use the <a href={withBase('/guides/free-church-digital-signage-options/')}>one-screen software comparison</a> to check free-plan limits, and <a href={withBase('/tools/cost-calculator/?screens=1&years=3')}>estimate three-year costs for one screen</a> before committing.</p>
+
+  <LobbyPlanPilot source="USB slideshow guide" />
+</GuideLayout>
