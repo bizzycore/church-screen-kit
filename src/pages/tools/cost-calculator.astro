@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Disclosure from '../../components/Disclosure.astro';
+import LobbyPlanPilot from '../../components/LobbyPlanPilot.astro';
 import affiliates from '../../data/affiliates.json';
 import nonAffiliateProducts from '../../data/non-affiliate-products.json';
 
@@ -89,6 +90,7 @@ const schema = {
         </div>
       </section>
     </div>
+    <LobbyPlanPilot source="cost calculator" />
   </section>
 
   <script define:vars={{ products, base }}>

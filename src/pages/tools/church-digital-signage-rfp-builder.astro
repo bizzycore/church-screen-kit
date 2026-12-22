@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Disclosure from '../../components/Disclosure.astro';
+import LobbyPlanPilot from '../../components/LobbyPlanPilot.astro';
 import { withBase } from '../../lib/paths';
 
 const schema = {
@@ -111,6 +112,7 @@ const priorities = [
       </ul>
       <p>Do not use a lobby-signage product for worship lyrics or stage presentation unless the vendor explicitly supports that workflow. Test the exact TV, player, Wi-Fi, content, and restart sequence before expanding beyond a pilot screen.</p>
     </section>
+    <LobbyPlanPilot source="requirements builder" />
   </section>
 
   <script>

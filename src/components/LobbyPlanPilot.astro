@@ -1,4 +1,9 @@
 ---
+interface Props {
+  source?: string;
+}
+
+const { source } = Astro.props;
 const closesAt = '2026-12-24T05:00:00Z';
 const subject = 'Church lobby TV plan inquiry';
 const intake = [
@@ -6,6 +11,7 @@ const intake = [
   'TV and media player model, if known:',
   'What the screen should show:',
   'Target date:',
+  ...(source ? ['', `Found via Church Screen Kit ${source}`] : []),
 ].join('\n');
 const contact = `mailto:bizzycore@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(intake)}`;
 ---
